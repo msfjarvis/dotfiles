@@ -8,13 +8,13 @@ let
   src = fetchFromGitHub {
     owner = "Cyberdrop-DL";
     repo = "cyberdrop-dl";
-    rev = "adde7cfcf620f15a29bb1da8119c3d644963cd5c";
-    hash = "sha256-Orf6+9tzTNTe6pBrkr2vQzPQs04d+7FcprYgzAOYjRg=";
+    rev = "d371f2f4c980af37281fcef643e4da15c06ccd69";
+    hash = "sha256-YrQu+tEv9jITAq+rgX93akGLLJG9LurEXShspg3OaiM=";
   };
 in
 python3.pkgs.buildPythonApplication {
   pname = "cyberdrop-dl";
-  version = "10.17.1-unstable-2026-11-28";
+  version = "10.17.3-unstable-2026-11-28";
   inherit src;
 
   pyproject = true;
