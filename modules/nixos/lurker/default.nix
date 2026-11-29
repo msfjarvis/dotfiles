@@ -139,7 +139,7 @@ in
       };
 
       virtualisation.oci-containers.containers.lurker = {
-        image = "ghcr.io/amiantos/lurker:2.7.2";
+        image = "ghcr.io/amiantos/lurker:2.8.0";
         autoStart = true;
         ports = [ portMapping ];
         volumes = [
