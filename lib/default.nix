@@ -14,4 +14,5 @@ in
   inherit (nixConfig) mkNixConfig;
   inherit (ports) ports;
   inherit (microvms) microvms;
+  inherit (import ./overrides.nix) expireOverride;
 }
