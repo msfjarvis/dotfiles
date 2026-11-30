@@ -87,6 +87,17 @@
     ];
   };
 
+  # GUI apps inherit launchd's environment, not the shell's SDKMAN setup.
+  launchd.user.agents.java-home.serviceConfig = {
+    ProgramArguments = [
+      "/bin/launchctl"
+      "setenv"
+      "JAVA_HOME"
+      "/Users/msfjarvis/.sdkman/candidates/java/current"
+    ];
+    RunAtLoad = true;
+  };
+
   launchd.daemons.keep-awake.serviceConfig = {
     ProgramArguments = [
       "/bin/sh"
