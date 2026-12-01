@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   namespace,
   ...
 }:
@@ -179,22 +180,24 @@ in
       enable = true;
       inherit (cfg) port;
       extraFlags = [ "--web.enable-admin-api" ];
-      rules = [
-        (builtins.toJSON {
-          groups = [
-            {
-              name = "watchdog";
-              rules = [
-                {
-                  alert = "Watchdog";
-                  expr = "vector(1)";
-                  labels.severity = "none";
-                  annotations.summary = "Monitoring heartbeat for ${config.networking.hostName}";
-                }
-              ];
-            }
-          ];
-        })
+      ruleFiles = [
+        (pkgs.writeText "watchdog-rules.json" (
+          builtins.toJSON {
+            groups = [
+              {
+                name = "watchdog";
+                rules = [
+                  {
+                    alert = "Watchdog";
+                    expr = "vector(1)";
+                    labels.severity = "none";
+                    annotations.summary = "Monitoring heartbeat for ${config.networking.hostName}";
+                  }
+                ];
+              }
+            ];
+          }
+        ))
       ];
       exporters = {
         node = {

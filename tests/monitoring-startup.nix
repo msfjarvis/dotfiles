@@ -28,6 +28,9 @@ assert config.services.prometheus.alertmanager.configuration.route.receiver == "
 assert route.receiver == "uptime-kuma";
 assert route.matchers == [ ''alertname="Watchdog"'' ];
 assert route.repeat_interval == "2m";
+assert builtins.any (
+  path: system.pkgs.lib.hasSuffix "-watchdog-rules.json" (toString path)
+) config.services.prometheus.ruleFiles;
 assert kuma.url_file == config.sops.secrets.kuma-watchdog-url.path;
 assert config.sops.secrets.kuma-watchdog-url.key == "MATARA_PUSH_MONITOR_URL";
 assert config.sops.secrets.kuma-watchdog-url.group == "alertmanager-secrets";
