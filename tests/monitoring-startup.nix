@@ -28,10 +28,12 @@ assert config.services.prometheus.alertmanager.configuration.route.receiver == "
 assert route.receiver == "uptime-kuma";
 assert route.matchers == [ ''alertname="Watchdog"'' ];
 assert route.repeat_interval == "2m";
-assert kuma.url_file == "/run/credentials/alertmanager.service/kuma-watchdog-url";
+assert kuma.url_file == config.sops.secrets.kuma-watchdog-url.path;
 assert config.sops.secrets.kuma-watchdog-url.key == "MATARA_PUSH_MONITOR_URL";
-assert builtins.elem "kuma-watchdog-url:${config.sops.secrets.kuma-watchdog-url.path}"
-  config.systemd.services.alertmanager.serviceConfig.LoadCredential;
+assert config.sops.secrets.kuma-watchdog-url.group == "alertmanager-secrets";
+assert config.sops.secrets.kuma-watchdog-url.mode == "0440";
+assert builtins.elem "alertmanager-secrets"
+  config.systemd.services.alertmanager.serviceConfig.SupplementaryGroups;
 assert !kuma.send_resolved;
 assert telegram.parse_mode == "";
 assert telegram.message != "";

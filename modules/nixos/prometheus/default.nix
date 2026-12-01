@@ -106,6 +106,8 @@ in
           sopsFile = lib.snowfall.fs.get-file "secrets/alertmanager.env";
           format = "dotenv";
           key = lib.toUpper config.networking.hostName + "_PUSH_MONITOR_URL";
+          group = "alertmanager-secrets";
+          mode = "0440";
           restartUnits = [ "alertmanager.service" ];
         };
       }
@@ -171,9 +173,8 @@ in
         security.secret_key = "SW2YcwTIb9zpOOhoPsMm";
       };
     };
-    systemd.services.alertmanager.serviceConfig.LoadCredential = [
-      "kuma-watchdog-url:${config.sops.secrets.kuma-watchdog-url.path}"
-    ];
+    users.groups.alertmanager-secrets = { };
+    systemd.services.alertmanager.serviceConfig.SupplementaryGroups = [ "alertmanager-secrets" ];
     services.prometheus = {
       enable = true;
       inherit (cfg) port;
@@ -275,7 +276,7 @@ in
               name = "uptime-kuma";
               webhook_configs = [
                 {
-                  url_file = "/run/credentials/alertmanager.service/kuma-watchdog-url";
+                  url_file = config.sops.secrets.kuma-watchdog-url.path;
                   send_resolved = false;
                 }
               ];
