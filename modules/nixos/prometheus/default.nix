@@ -176,6 +176,8 @@ in
     };
     users.groups.alertmanager-secrets = { };
     systemd.services.alertmanager.serviceConfig.SupplementaryGroups = [ "alertmanager-secrets" ];
+    services.telegraf.extraConfig.outputs.prometheus_client.listen =
+      mkIf config.services.telegraf.enable (lib.mkForce "127.0.0.1:${toString ports.exporters.telegraf}");
     services.prometheus = {
       enable = true;
       inherit (cfg) port;
@@ -238,7 +240,11 @@ in
           job_name = "caddy";
           static_configs = [ { targets = [ "127.0.0.1:${toString ports.caddy}" ]; } ];
         }
-      ];
+      ]
+      ++ lib.optional config.services.telegraf.enable {
+        job_name = "telegraf";
+        static_configs = [ { targets = [ "127.0.0.1:${toString ports.exporters.telegraf}" ]; } ];
+      };
 
       alertmanagers = [
         {

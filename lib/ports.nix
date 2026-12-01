@@ -55,6 +55,7 @@
       blackbox = 9106;
       fail2ban = 9107;
       tailscale = 9108;
+      telegraf = 9109;
     };
     clickhouse = {
       http = 9200;

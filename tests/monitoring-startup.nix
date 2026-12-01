@@ -11,6 +11,12 @@ let
   hasRuleFile =
     name: files:
     builtins.any (path: system.pkgs.lib.hasSuffix "-${name}-rules.json" (toString path)) files;
+  withoutTelegraf =
+    (system.extendModules {
+      modules = [ { services.telegraf.enable = system.pkgs.lib.mkForce false; } ];
+    }).config;
+  telegrafJobs =
+    cfg: builtins.filter (job: job.job_name == "telegraf") cfg.services.prometheus.scrapeConfigs;
   exporter = config.systemd.services.prometheus-tailscale-exporter;
   route = builtins.head config.services.prometheus.alertmanager.configuration.route.routes;
   kuma = builtins.head (builtins.head config.services.prometheus.alertmanager.configuration.receivers)
@@ -62,4 +68,10 @@ assert builtins.elem "systemd-resolved.service" exporter.after;
 assert exporter.serviceConfig.Restart == "always";
 assert exporter.serviceConfig.RestartSec == "30s";
 assert exporter.unitConfig.StartLimitIntervalSec == 0;
+assert config.services.telegraf.extraConfig.outputs.prometheus_client.listen == "127.0.0.1:9109";
+assert builtins.length (telegrafJobs config) == 1;
+assert
+  (builtins.head (builtins.head (telegrafJobs config)).static_configs).targets
+  == [ "127.0.0.1:9109" ];
+assert telegrafJobs withoutTelegraf == [ ];
 true
