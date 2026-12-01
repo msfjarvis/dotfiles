@@ -37,6 +37,9 @@ assert route.repeat_interval == "2m";
 assert hasRuleFile "watchdog" config.services.prometheus.ruleFiles;
 assert hasRuleFile "qbittorrent" config.services.prometheus.ruleFiles;
 assert hasRuleFile "blackbox" blackbox.services.prometheus.ruleFiles;
+assert builtins.any (
+  path: system.pkgs.lib.hasSuffix "-tailscale-device-rules.json" (toString path)
+) config.services.prometheus.ruleFiles;
 assert kuma.url_file == config.sops.secrets.kuma-watchdog-url.path;
 assert config.sops.secrets.kuma-watchdog-url.key == "MATARA_PUSH_MONITOR_URL";
 assert config.sops.secrets.kuma-watchdog-url.format == "yaml";

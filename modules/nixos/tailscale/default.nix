@@ -53,6 +53,29 @@ in
     };
 
     services.prometheus = {
+      ruleFiles = lib.optionals config.services.${namespace}.prometheus.enable [
+        (pkgs.writeText "tailscale-device-rules.json" (
+          builtins.toJSON {
+            groups = [
+              {
+                name = "tailscale-devices";
+                rules = [
+                  {
+                    alert = "TailscaleDeviceOffline";
+                    expr = ''tailscale_devices_online{job="tailscaled_client_metrics"} == 0'';
+                    for = "5m";
+                    labels.severity = "page";
+                    annotations = {
+                      summary = "Tailscale device {{ $labels.hostname }} is offline";
+                      description = "{{ $labels.name }} has been reported offline by the Tailscale exporter on ${config.networking.hostName} for 5 minutes.";
+                    };
+                  }
+                ];
+              }
+            ];
+          }
+        ))
+      ];
       exporters.tailscale = {
         enable = true;
         user = "tailscale-exporter";
