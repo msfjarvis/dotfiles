@@ -5,6 +5,12 @@ let
     (system.extendModules {
       modules = [ { services.jarvis.prometheus.alertmanager.clusterEnabled = true; } ];
     }).config;
+  blackbox =
+    (system.extendModules { modules = [ { services.jarvis.prometheus-blackbox.enable = true; } ]; })
+    .config;
+  hasRuleFile =
+    name: files:
+    builtins.any (path: system.pkgs.lib.hasSuffix "-${name}-rules.json" (toString path)) files;
   exporter = config.systemd.services.prometheus-tailscale-exporter;
   route = builtins.head config.services.prometheus.alertmanager.configuration.route.routes;
   kuma = builtins.head (builtins.head config.services.prometheus.alertmanager.configuration.receivers)
@@ -28,9 +34,9 @@ assert config.services.prometheus.alertmanager.configuration.route.receiver == "
 assert route.receiver == "uptime-kuma";
 assert route.matchers == [ ''alertname="Watchdog"'' ];
 assert route.repeat_interval == "2m";
-assert builtins.any (
-  path: system.pkgs.lib.hasSuffix "-watchdog-rules.json" (toString path)
-) config.services.prometheus.ruleFiles;
+assert hasRuleFile "watchdog" config.services.prometheus.ruleFiles;
+assert hasRuleFile "qbittorrent" config.services.prometheus.ruleFiles;
+assert hasRuleFile "blackbox" blackbox.services.prometheus.ruleFiles;
 assert kuma.url_file == config.sops.secrets.kuma-watchdog-url.path;
 assert config.sops.secrets.kuma-watchdog-url.key == "MATARA_PUSH_MONITOR_URL";
 assert config.sops.secrets.kuma-watchdog-url.format == "yaml";

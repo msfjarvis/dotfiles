@@ -89,40 +89,42 @@ in
         inherit (cfg) targets;
       })
     ];
-    services.prometheus.rules = [
-      (builtins.toJSON {
-        groups = [
-          {
-            name = "blackbox_probe";
-            rules = [
-              {
-                alert = "ProbeFailed";
-                expr = "avg(probe_success) by (job, target) < 0.5";
-                for = "5m";
-                labels = {
-                  severity = "page";
-                };
-                annotations = {
-                  summary = "Probe {{ $labels.job }} on {{ or $labels.target $labels.instance }} failed";
-                  description = "Probe {{ $labels.job }} on {{ or $labels.target $labels.instance }} failed for 5 minutes.";
-                };
-              }
-              {
-                alert = "ProbeTlsCertExpiringSoon";
-                expr = "min(probe_ssl_earliest_cert_expiry) by (job, target) - time() < 3600 * 24 * 7";
-                for = "5m";
-                labels = {
-                  severity = "ticket";
-                };
-                annotations = {
-                  summary = "TLS certificate for {{ $labels.job }} on {{ or $labels.target $labels.instance }} expiring soon";
-                  description = "The TLS certificate for {{ $labels.job }} on {{ or $labels.target $labels.instance }} expires in less than 7 days.";
-                };
-              }
-            ];
-          }
-        ];
-      })
+    services.prometheus.ruleFiles = [
+      (pkgs.writeText "blackbox-rules.json" (
+        builtins.toJSON {
+          groups = [
+            {
+              name = "blackbox_probe";
+              rules = [
+                {
+                  alert = "ProbeFailed";
+                  expr = "avg(probe_success) by (job, target) < 0.5";
+                  for = "5m";
+                  labels = {
+                    severity = "page";
+                  };
+                  annotations = {
+                    summary = "Probe {{ $labels.job }} on {{ or $labels.target $labels.instance }} failed";
+                    description = "Probe {{ $labels.job }} on {{ or $labels.target $labels.instance }} failed for 5 minutes.";
+                  };
+                }
+                {
+                  alert = "ProbeTlsCertExpiringSoon";
+                  expr = "min(probe_ssl_earliest_cert_expiry) by (job, target) - time() < 3600 * 24 * 7";
+                  for = "5m";
+                  labels = {
+                    severity = "ticket";
+                  };
+                  annotations = {
+                    summary = "TLS certificate for {{ $labels.job }} on {{ or $labels.target $labels.instance }} expiring soon";
+                    description = "The TLS certificate for {{ $labels.job }} on {{ or $labels.target $labels.instance }} expires in less than 7 days.";
+                  };
+                }
+              ];
+            }
+          ];
+        }
+      ))
     ];
   };
 }
