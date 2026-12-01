@@ -7,37 +7,24 @@
 let
   readFromFile = path: "$__file{${path}}";
   cfg = config.services.${namespace}.prometheus;
-  email.text = ''
-    {{ template "__alertmanagerURL" . }}
-
+  telegramMessage = ''
+    {{ if eq .Status "firing" }}🚨 FIRING{{ else }}✅ RESOLVED{{ end }} · {{ .CommonLabels.alertname }}
     {{ range .Alerts }}
-      Severity: {{ or .Labels.severity "info" }}
-      Summary: {{ or .Annotations.summary "Alert fired" }}
-      {{- if .Labels.target }}
-      Target: {{ .Labels.target }}
-      {{- end }}
-      Description: {{ .Annotations.description }}
-      Source: {{ .GeneratorURL }}
-      Labels:
-      {{ range .Labels.SortedPairs }} - {{ .Name }}: {{ .Value }}
-      {{ end }}
-      Annotations:
-      {{- range .Annotations.SortedPairs }}
-        {{- if and (ne .Name "summary") (ne .Name "description") }} - {{ .Name }}: {{ .Value }}
-        {{- end }}
-      {{- end }}
-      {{- if eq .Labels.job "http_probe" }}
-      Blackbox diagnostics:
-       - probe_success{job="{{ .Labels.job }}",target="{{ .Labels.target }}"}
-       - probe_http_status_code{job="{{ .Labels.job }}",target="{{ .Labels.target }}"}
-       - probe_ssl_earliest_cert_expiry{job="{{ .Labels.job }}",target="{{ .Labels.target }}"} - time()
-       - probe_duration_seconds{job="{{ .Labels.job }}",target="{{ .Labels.target }}"}
-      {{- end }}
-
+    {{ if eq .Status "firing" }}🔴{{ else }}🟢{{ end }} {{ or .Annotations.summary .Labels.alertname "Alert" }}
+    {{- if .Labels.severity }}
+    Severity: {{ .Labels.severity }}
+    {{- end }}
+    {{- if or .Labels.target .Labels.instance }}
+    Target: {{ or .Labels.target .Labels.instance }}
+    {{- end }}
+    {{- if .Annotations.description }}
+    {{ .Annotations.description }}
+    {{- end }}
+    {{- if .GeneratorURL }}
+    Details: {{ .GeneratorURL }}
+    {{- end }}
     {{ end }}
   '';
-  telegram.text = "{{ .Annotations.description }}";
-
   inherit (lib)
     mkEnableOption
     mkMerge
@@ -247,42 +234,8 @@ in
               "alertname"
               "job"
             ];
-            routes = [
-              {
-                receiver = "telegram";
-                continue = true;
-              }
-              { receiver = "email"; }
-            ];
-            # receiver = "email";
-            # group_wait = "30s";
-            # group_interval = "5m";
-            # repeat_interval = "4h";
-            # group_by = [
-            #   "alertname"
-            #   "job"
-            # ];
-            # routes = [ ];
           };
           receivers = [
-            {
-              name = "email";
-              email_configs = [
-                {
-                  auth_password = "$ALERTMANAGER_EMAIL_PASSWORD";
-                  to = "me@msfjarvis.dev";
-                  from = "monitoring@msfjarvis.dev";
-                  smarthost = "smtp.purelymail.com:587";
-                  auth_username = "me@msfjarvis.dev";
-                  auth_identity = "me@msfjarvis.dev";
-                  send_resolved = true;
-                  headers = {
-                    Subject = ''{{ if .CommonAnnotations.summary }}{{ .CommonAnnotations.summary }}{{ else }}Alert: {{ or .CommonLabels.alertname "UnknownAlert" }} on {{ if .CommonLabels.target }}{{ .CommonLabels.target }}{{ else }}unknown{{ end }}{{ end }}'';
-                  };
-                  inherit (email) text;
-                }
-              ];
-            }
             {
               name = "telegram";
               telegram_configs = [
@@ -290,8 +243,9 @@ in
                   api_url = "https://api.telegram.org";
                   bot_token = "$BOT_TOKEN";
                   chat_id = 211931420;
-                  parse_mode = "Markdown";
-                  message = telegram.text;
+                  parse_mode = "";
+                  message = telegramMessage;
+                  send_resolved = true;
                 }
               ];
             }
