@@ -62,7 +62,7 @@ in
                 rules = [
                   {
                     alert = "TailscaleDeviceOffline";
-                    expr = ''tailscale_devices_online{job="tailscaled_client_metrics"} == 0'';
+                    expr = ''tailscale_devices_online{job="tailscaled_client_metrics",hostname=~"pixel-8|rax-pixel-8"} == 0'';
                     for = "5m";
                     labels.severity = "page";
                     annotations = {

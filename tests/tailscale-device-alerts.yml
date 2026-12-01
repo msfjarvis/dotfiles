@@ -1,0 +1,49 @@
+rule_files:
+  - tailscale-device-rules.json
+
+evaluation_interval: 1m
+tests:
+  - interval: 1m
+    input_series:
+      - series: 'tailscale_devices_online{job="tailscaled_client_metrics",hostname="pixel-8",name="Pixel"}'
+        values: '0 0 0 0 0 0 1 1 1'
+      - series: 'tailscale_devices_online{job="tailscaled_client_metrics",hostname="rax-pixel-8",name="Rax"}'
+        values: '0 0 0 0 0 0 0 0 0'
+      - series: 'tailscale_devices_online{job="tailscaled_client_metrics",hostname="other-device",name="Other"}'
+        values: '0 0 0 0 0 0 0 0 0'
+      - series: 'tailscale_devices_online{job="tailscaled_client_metrics",hostname="pixel-8-extra",name="NearMatch"}'
+        values: '0 0 0 0 0 0 0 0 0'
+    alert_rule_test:
+      - eval_time: 4m
+        alertname: TailscaleDeviceOffline
+        exp_alerts: []
+      - eval_time: 5m
+        alertname: TailscaleDeviceOffline
+        exp_alerts:
+          - exp_labels:
+              job: tailscaled_client_metrics
+              hostname: pixel-8
+              name: Pixel
+              severity: page
+            exp_annotations:
+              summary: Tailscale device pixel-8 is offline
+              description: Pixel has been reported offline by the Tailscale exporter on matara for 5 minutes.
+          - exp_labels:
+              job: tailscaled_client_metrics
+              hostname: rax-pixel-8
+              name: Rax
+              severity: page
+            exp_annotations:
+              summary: Tailscale device rax-pixel-8 is offline
+              description: Rax has been reported offline by the Tailscale exporter on matara for 5 minutes.
+      - eval_time: 7m
+        alertname: TailscaleDeviceOffline
+        exp_alerts:
+          - exp_labels:
+              job: tailscaled_client_metrics
+              hostname: rax-pixel-8
+              name: Rax
+              severity: page
+            exp_annotations:
+              summary: Tailscale device rax-pixel-8 is offline
+              description: Rax has been reported offline by the Tailscale exporter on matara for 5 minutes.
