@@ -104,8 +104,8 @@ in
           format = "dotenv";
         };
         kuma-watchdog-url = {
-          sopsFile = lib.snowfall.fs.get-file "secrets/alertmanager.env";
-          format = "dotenv";
+          sopsFile = lib.snowfall.fs.get-file "secrets/monitors.yaml";
+          format = "yaml";
           key = lib.toUpper config.networking.hostName + "_PUSH_MONITOR_URL";
           group = "alertmanager-secrets";
           mode = "0440";
