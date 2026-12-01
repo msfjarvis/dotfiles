@@ -98,6 +98,10 @@ if [ -f ~/export-esp.sh ]; then
   . ~/export-esp.sh
 fi
 
+if [ -n "$REX_BIN_DIR" ]; then
+  export PATH="$REX_BIN_DIR:$PATH"
+fi
+
 # shellcheck source=scripts/bash_completions.bash disable=SC1091
 source "${SCRIPT_DIR}"/bash_completions.bash
 # shellcheck source=scripts/aliases disable=SC1091
