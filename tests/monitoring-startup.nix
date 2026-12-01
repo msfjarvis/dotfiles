@@ -6,6 +6,9 @@ let
       modules = [ { services.jarvis.prometheus.alertmanager.clusterEnabled = true; } ];
     }).config;
   exporter = config.systemd.services.prometheus-tailscale-exporter;
+  route = builtins.head config.services.prometheus.alertmanager.configuration.route.routes;
+  kuma = builtins.head (builtins.head config.services.prometheus.alertmanager.configuration.receivers)
+    .webhook_configs;
   telegram =
     builtins.head
       (builtins.head (
@@ -17,9 +20,19 @@ in
 assert
   builtins.map (
     receiver: receiver.name
-  ) config.services.prometheus.alertmanager.configuration.receivers == [ "telegram" ];
+  ) config.services.prometheus.alertmanager.configuration.receivers == [
+    "uptime-kuma"
+    "telegram"
+  ];
 assert config.services.prometheus.alertmanager.configuration.route.receiver == "telegram";
-assert (config.services.prometheus.alertmanager.configuration.route.routes or [ ]) == [ ];
+assert route.receiver == "uptime-kuma";
+assert route.matchers == [ ''alertname="Watchdog"'' ];
+assert route.repeat_interval == "2m";
+assert kuma.url_file == "/run/credentials/alertmanager.service/kuma-watchdog-url";
+assert config.sops.secrets.kuma-watchdog-url.key == "MATARA_PUSH_MONITOR_URL";
+assert builtins.elem "kuma-watchdog-url:${config.sops.secrets.kuma-watchdog-url.path}"
+  config.systemd.services.alertmanager.serviceConfig.LoadCredential;
+assert !kuma.send_resolved;
 assert telegram.parse_mode == "";
 assert telegram.message != "";
 assert telegram.send_resolved;

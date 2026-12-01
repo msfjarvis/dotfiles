@@ -102,6 +102,12 @@ in
           sopsFile = lib.snowfall.fs.get-file "secrets/alertmanager.env";
           format = "dotenv";
         };
+        kuma-watchdog-url = {
+          sopsFile = lib.snowfall.fs.get-file "secrets/alertmanager.env";
+          format = "dotenv";
+          key = lib.toUpper config.networking.hostName + "_PUSH_MONITOR_URL";
+          restartUnits = [ "alertmanager.service" ];
+        };
       }
       (mkIf cfg.grafana.enable {
         grafana_oauth_client_id = {
@@ -165,10 +171,30 @@ in
         security.secret_key = "SW2YcwTIb9zpOOhoPsMm";
       };
     };
+    systemd.services.alertmanager.serviceConfig.LoadCredential = [
+      "kuma-watchdog-url:${config.sops.secrets.kuma-watchdog-url.path}"
+    ];
     services.prometheus = {
       enable = true;
       inherit (cfg) port;
       extraFlags = [ "--web.enable-admin-api" ];
+      rules = [
+        (builtins.toJSON {
+          groups = [
+            {
+              name = "watchdog";
+              rules = [
+                {
+                  alert = "Watchdog";
+                  expr = "vector(1)";
+                  labels.severity = "none";
+                  annotations.summary = "Monitoring heartbeat for ${config.networking.hostName}";
+                }
+              ];
+            }
+          ];
+        })
+      ];
       exporters = {
         node = {
           enable = true;
@@ -234,8 +260,26 @@ in
               "alertname"
               "job"
             ];
+            routes = [
+              {
+                matchers = [ ''alertname="Watchdog"'' ];
+                receiver = "uptime-kuma";
+                group_wait = "0s";
+                group_interval = "1m";
+                repeat_interval = "2m";
+              }
+            ];
           };
           receivers = [
+            {
+              name = "uptime-kuma";
+              webhook_configs = [
+                {
+                  url_file = "/run/credentials/alertmanager.service/kuma-watchdog-url";
+                  send_resolved = false;
+                }
+              ];
+            }
             {
               name = "telegram";
               telegram_configs = [
