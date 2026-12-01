@@ -5,13 +5,17 @@ evaluation_interval: 1m
 tests:
   - interval: 1m
     input_series:
-      - series: 'tailscale_devices_online{job="tailscaled_client_metrics",hostname="pixel-8",name="Pixel"}'
+      - series: 'tailscale_devices_online{job="tailscaled_client_metrics",hostname="pixel-8",name="pixel-8.tiger-shark.ts.net"}'
+        values: '0 0 0 0 0 0 0 0 0'
+      - series: 'tailscale_devices_online{job="tailscaled_client_metrics",hostname="rax-pixel-8",name="rax-pixel-8.tiger-shark.ts.net"}'
+        values: '0 0 0 0 0 0 0 0 0'
+      - series: 'tailscale_devices_online{job="tailscaled_client_metrics",hostname="pixel-8.tiger-shark.ts.net",name="different"}'
+        values: '0 0 0 0 0 0 0 0 0'
+      - series: 'tailscale_devices_online{job="tailscaled_client_metrics",hostname="different",name="rax-pixel-8.tiger-shark.ts.net."}'
+        values: '0 0 0 0 0 0 0 0 0'
+      - series: 'tailscale_devices_online{job="tailscaled_client_metrics",hostname="server",name="server.tiger-shark.ts.net"}'
         values: '0 0 0 0 0 0 1 1 1'
-      - series: 'tailscale_devices_online{job="tailscaled_client_metrics",hostname="rax-pixel-8",name="Rax"}'
-        values: '0 0 0 0 0 0 0 0 0'
-      - series: 'tailscale_devices_online{job="tailscaled_client_metrics",hostname="other-device",name="Other"}'
-        values: '0 0 0 0 0 0 0 0 0'
-      - series: 'tailscale_devices_online{job="tailscaled_client_metrics",hostname="pixel-8-extra",name="NearMatch"}'
+      - series: 'tailscale_devices_online{job="tailscaled_client_metrics",hostname="pixel-8-extra",name="near-match"}'
         values: '0 0 0 0 0 0 0 0 0'
     alert_rule_test:
       - eval_time: 4m
@@ -22,28 +26,28 @@ tests:
         exp_alerts:
           - exp_labels:
               job: tailscaled_client_metrics
-              hostname: pixel-8
-              name: Pixel
+              hostname: server
+              name: server.tiger-shark.ts.net
               severity: page
             exp_annotations:
-              summary: Tailscale device pixel-8 is offline
-              description: Pixel has been reported offline by the Tailscale exporter on matara for 5 minutes.
+              summary: Tailscale device server is offline
+              description: server.tiger-shark.ts.net has been reported offline by the Tailscale exporter on matara for 5 minutes.
           - exp_labels:
               job: tailscaled_client_metrics
-              hostname: rax-pixel-8
-              name: Rax
+              hostname: pixel-8-extra
+              name: near-match
               severity: page
             exp_annotations:
-              summary: Tailscale device rax-pixel-8 is offline
-              description: Rax has been reported offline by the Tailscale exporter on matara for 5 minutes.
+              summary: Tailscale device pixel-8-extra is offline
+              description: near-match has been reported offline by the Tailscale exporter on matara for 5 minutes.
       - eval_time: 7m
         alertname: TailscaleDeviceOffline
         exp_alerts:
           - exp_labels:
               job: tailscaled_client_metrics
-              hostname: rax-pixel-8
-              name: Rax
+              hostname: pixel-8-extra
+              name: near-match
               severity: page
             exp_annotations:
-              summary: Tailscale device rax-pixel-8 is offline
-              description: Rax has been reported offline by the Tailscale exporter on matara for 5 minutes.
+              summary: Tailscale device pixel-8-extra is offline
+              description: near-match has been reported offline by the Tailscale exporter on matara for 5 minutes.

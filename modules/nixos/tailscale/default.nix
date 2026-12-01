@@ -7,6 +7,7 @@
 }:
 let
   cfg = config.profiles.${namespace}.tailscale;
+  offlineAllowed = "(pixel-8|rax-pixel-8)(\\.${lib.escapeRegex lib.${namespace}.tailnetDomain}\\.?)?";
   inherit (lib) mkEnableOption mkIf;
   inherit (lib.${namespace}) ports;
 in
@@ -62,7 +63,7 @@ in
                 rules = [
                   {
                     alert = "TailscaleDeviceOffline";
-                    expr = ''tailscale_devices_online{job="tailscaled_client_metrics",hostname=~"pixel-8|rax-pixel-8"} == 0'';
+                    expr = ''tailscale_devices_online{job="tailscaled_client_metrics",hostname!~${builtins.toJSON offlineAllowed},name!~${builtins.toJSON offlineAllowed}} == 0'';
                     for = "5m";
                     labels.severity = "page";
                     annotations = {
