@@ -7,7 +7,15 @@
 }:
 let
   cfg = config.profiles.${namespace}.tailscale;
-  offlineAllowed = "(google-pixel-8|rax-pixel-8)(\\.${lib.escapeRegex lib.${namespace}.tailnetDomain}\\.?)?";
+  offlineAllowedDevices = [
+    "google-pixel-8"
+    "harshs-macbook-pro"
+    "michi"
+    "rax-pixel-8"
+  ];
+  offlineAllowed = "(${lib.concatStringsSep "|" offlineAllowedDevices})(\\.${
+    lib.escapeRegex lib.${namespace}.tailnetDomain
+  }\\.?)?";
   inherit (lib) mkEnableOption mkIf;
   inherit (lib.${namespace}) ports;
 in
