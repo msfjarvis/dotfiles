@@ -78,11 +78,7 @@
           ];
         };
 
-        formatter =
-          let
-            treefmtEval = inputs.treefmt-nix.lib.evalModule pkgs ./treefmt.nix;
-          in
-          treefmtEval.config.build.wrapper;
+        formatter = pkgs.treefmt.withConfig ./treefmt.nix;
       };
 
       templates.cpp.description = "devshell for a C++ project";
@@ -143,7 +139,6 @@
     llm-agents.url = "github:numtide/llm-agents.nix";
     llm-agents.inputs.nixpkgs.follows = "nixpkgs";
     llm-agents.inputs.systems.follows = "systems";
-    llm-agents.inputs.treefmt-nix.follows = "treefmt-nix";
     llm-agents.inputs.flake-parts.follows = "flake-parts";
 
     micro-theme.url = "git+https://github.com/catppuccin/micro";
@@ -186,8 +181,5 @@
     stylix.inputs.nur.follows = "";
     stylix.inputs.systems.follows = "systems";
     stylix.inputs.flake-parts.follows = "flake-parts";
-
-    treefmt-nix.url = "github:numtide/treefmt-nix";
-    treefmt-nix.inputs.nixpkgs.follows = "nixpkgs";
   };
 }
