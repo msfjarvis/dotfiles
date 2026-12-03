@@ -62,7 +62,7 @@ for PACKAGE in "${PACKAGES_TO_BUILD[@]}"; do
   fi
   PARAMS+=("${PACKAGE}")
   nix-update "${PARAMS[@]}"
-  if [ -n "${CACHE_CMD}" ]; then
+  if [ -n "${CACHE_CMD}" ] && [ -e ./result ]; then
     ${CACHE_CMD} ./result
   fi
 done
