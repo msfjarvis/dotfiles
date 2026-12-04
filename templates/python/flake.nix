@@ -1,15 +1,12 @@
 {
   description = "devshell for a Python project";
 
-  inputs.nixpkgs.url = "github:msfjarvis/nixpkgs/nixpkgs-unstable";
+  inputs.nixpkgs.url = "https://nix-channels.msfjarvis.dev/nixpkgs/latest.tar.zst";
 
   inputs.systems.url = "github:msfjarvis/flake-systems";
 
   inputs.devshell.url = "github:numtide/devshell";
   inputs.devshell.inputs.nixpkgs.follows = "nixpkgs";
-
-  inputs.flake-compat.url = "git+https://git.lix.systems/lix-project/flake-compat";
-  inputs.flake-compat.flake = false;
 
   outputs =
     {
