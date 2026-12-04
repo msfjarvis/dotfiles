@@ -6,13 +6,13 @@
 }:
 buildNpmPackage {
   pname = "phanpy";
-  version = "2026.10.09.febb38d-unstable-2026-11-24";
+  version = "2026.11.30.d173716-unstable-2026-12-03";
 
   src = fetchFromGitHub {
     owner = "cheeaun";
     repo = "phanpy";
-    rev = "846d239588c8a264e4558e6bff9621623bf69773";
-    hash = "sha256-8mc1W+QUTFK61dpO8J0J010ys1NOyV2A8kmfNcewKAk=";
+    rev = "261e68bf9bf2230ce603a1ab3e94f64d2ce89b7c";
+    hash = "sha256-jO3h71RC8/re4X1m9yJHXaUveOke5mWxAFZBfwxekoY=";
   };
 
   patches = [
@@ -22,7 +22,7 @@ buildNpmPackage {
     ./0002-fix-carousel-make-carousels-focusable-so-keyboard-sc.patch
   ];
 
-  npmDepsHash = "sha256-xOA3H7bRug+Zxfawzq40dOKn9f4JNsOCgDq4xUqvPtE=";
+  npmDepsHash = "sha256-IZ7zUIBbWqJw1lQ/wbfbDx2+L6iGKmPmDWVK6mf8748=";
 
   postPatch = ''
     substituteInPlace vite.config.js \
