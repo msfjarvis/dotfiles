@@ -42,9 +42,10 @@ in
       };
       "https://vibes.msfjarvis.dev" = {
         logFormat = lib.${namespace}.mkReactionLogFormat "vibes.msfjarvis.dev";
-        extraConfig = ''
+        extraConfig = with config.services.forgejo.settings.server; ''
+          # Fetch archives over loopback without relaxing the public archive filter.
           gitea_pages {
-            gitea_url https://${cfg.domain}
+            gitea_url http://${HTTP_ADDR}:${toString HTTP_PORT}
             domain_mapping vibes.msfjarvis.dev msfjarvis acceptable-vibes
             cache_ttl 15m
           }
