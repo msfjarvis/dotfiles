@@ -107,6 +107,10 @@ in
     };
     zizmor = {
       command = "zizmor";
+      options = [
+        "--config"
+        "zizmor.yml"
+      ];
       includes = [
         ".github/workflows/*.yml"
         ".github/workflows/*.yaml"
