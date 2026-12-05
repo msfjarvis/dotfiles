@@ -13,7 +13,7 @@ let
     mkOption
     types
     ;
-  inherit (lib.${namespace}) mkTailscaleVHost ports tailnetDomain;
+  inherit (lib.${namespace}) ports;
 in
 {
   options.services.${namespace}.multi-scrobbler = {
@@ -31,8 +31,8 @@ in
     };
     domain = mkOption {
       type = types.str;
-      default = "multi-scrobbler";
-      description = "Tailscale hostname for the Caddy virtual host.";
+      default = "listen.msfjarvis.dev";
+      description = "Public hostname for the Caddy virtual host.";
     };
     environmentFile = mkOption {
       type = types.nullOr types.str;
@@ -50,7 +50,7 @@ in
       wants = [ "network-online.target" ];
       environment = {
         PORT = toString cfg.port;
-        BASE_URL = "https://${cfg.domain}.${tailnetDomain}";
+        BASE_URL = "https://${cfg.domain}";
       };
       serviceConfig = {
         DynamicUser = true;
@@ -68,10 +68,14 @@ in
       };
     };
 
-    services.caddy.virtualHosts = mkTailscaleVHost cfg.domain ''
-      reverse_proxy 127.0.0.1:${toString cfg.port} {
-        flush_interval -1
-      }
-    '';
+    services.caddy.virtualHosts."https://${cfg.domain}" = {
+      logFormat = lib.${namespace}.mkReactionLogFormat cfg.domain;
+      extraConfig = ''
+        import blackholeCrawlers
+        reverse_proxy 127.0.0.1:${toString cfg.port} {
+          flush_interval -1
+        }
+      '';
+    };
   };
 }
