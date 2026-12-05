@@ -93,6 +93,8 @@ in
       domain = "lurker";
     };
 
+    multi-scrobbler.enable = true;
+
     phanpy = {
       enable = true;
       domain = "fedi.msfjarvis.dev";
