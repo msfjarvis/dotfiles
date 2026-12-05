@@ -67,10 +67,38 @@
               type = "split-column";
               widgets = [
                 {
-                  type = "lobsters";
-                  sort-by = "hot";
-                  exclude-tags = [
-                    "vibecoding"
+                  type = "bookmarks";
+                  groups = [
+                    {
+                      title = "Navigator";
+                      links = [
+                        {
+                          title = "Bookmarks";
+                          url = "https://later.msfjarvis.dev";
+                        }
+                        {
+                          title = "RSS reader";
+                          url = "https://read.msfjarvis.dev";
+                        }
+                      ];
+                    }
+                    {
+                      "title" = "Entertainment";
+                      "links" = [
+                        {
+                          "title" = "Disney+";
+                          "url" = "https://hotstar.com/";
+                        }
+                        {
+                          "title" = "YouTube";
+                          "url" = "https://www.youtube.com/";
+                        }
+                        {
+                          "title" = "Prime Video";
+                          "url" = "https://www.primevideo.com/";
+                        }
+                      ];
+                    }
                   ];
                 }
                 {
