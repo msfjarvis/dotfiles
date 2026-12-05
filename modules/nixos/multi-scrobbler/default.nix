@@ -77,6 +77,7 @@ in
       environment = {
         PORT = toString cfg.port;
         BASE_URL = "https://${cfg.domain}";
+        AUTH_MODE = "disabled";
       };
       serviceConfig = {
         DynamicUser = true;
