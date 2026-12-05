@@ -45,6 +45,7 @@
     flaresolverr = 9033;
     pl-mail = 9034;
     karakeep = 9035;
+    multi-scrobbler = 9036;
     exporters = {
       node = 9100;
       systemd = 9101;
