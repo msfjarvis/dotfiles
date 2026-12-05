@@ -2,6 +2,8 @@
 
 set -euo pipefail
 
+task="${1:-test}"
+
 # These are Rex host labels, not SSH hostnames. Add other NixOS hosts here.
 hosts=(
   matara-rex.tiger-shark.ts.net
@@ -9,7 +11,7 @@ hosts=(
   wailord-rex.tiger-shark.ts.net
 )
 session_label=nixos-fanout
-command='cd ~/git-repos/dotfiles && git pull && ./x test'
+command="cd ~/git-repos/dotfiles && git pull && ./x ${task}"
 
 run_on_host() {
   local host=$1 sessions session_id count
