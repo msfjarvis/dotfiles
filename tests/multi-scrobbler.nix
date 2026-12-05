@@ -9,6 +9,7 @@ let
             port = 12345;
             domain = "music.example.com";
             environmentFile = "/run/secrets/scrobbler.env";
+            publicPaths = [ "/api/webscrobbler*" ];
           };
         }
       ];
@@ -40,7 +41,34 @@ assert service.environment.BASE_URL == "https://music.example.com";
 assert
   defaults.systemd.services.multi-scrobbler.environment.BASE_URL == "https://listen.msfjarvis.dev";
 assert defaults.services.caddy.virtualHosts ? "https://listen.msfjarvis.dev";
-assert service.serviceConfig.EnvironmentFile == "/run/secrets/scrobbler.env";
+assert
+  !(system.pkgs.lib.hasInfix "@integrations"
+    defaults.services.caddy.virtualHosts."https://listen.msfjarvis.dev".extraConfig
+  );
+assert enabled.sops.secrets.multi-scrobbler-env.key == "";
+assert
+  enabled.sops.secrets.multi-scrobbler-env.restartUnits == [
+    "caddy.service"
+    "multi-scrobbler.service"
+  ];
+assert
+  service.serviceConfig.EnvironmentFile == [
+    "/run/secrets/multi-scrobbler-env"
+    "/run/secrets/scrobbler.env"
+  ];
+assert builtins.elem "/run/secrets/multi-scrobbler-env"
+  enabled.systemd.services.caddy.serviceConfig.EnvironmentFile;
+assert
+  enabled.services.caddy.pocketIdApplications.multiscrobbler.clientIdEnvVar
+  == "$MULTI_SCROBBLER_POCKET_ID_CLIENT_ID";
+assert
+  builtins.match ".*authenticate with multiscrobbler_portal.*authorize with multiscrobbler_policy.*" (
+    builtins.replaceStrings [ "\n" ] [ " " ] host.extraConfig
+  ) != null;
+assert
+  builtins.match ".*@integrations path /api/webscrobbler\\*.*" (
+    builtins.replaceStrings [ "\n" ] [ " " ] host.extraConfig
+  ) != null;
 assert service.serviceConfig.DynamicUser;
 assert !(enabled.users.users ? multi-scrobbler);
 assert !(enabled.users.groups ? multi-scrobbler);

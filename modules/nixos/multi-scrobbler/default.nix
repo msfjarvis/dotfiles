@@ -34,6 +34,12 @@ in
       default = "listen.msfjarvis.dev";
       description = "Public hostname for the Caddy virtual host.";
     };
+    publicPaths = mkOption {
+      type = types.listOf (types.strMatching "/[a-zA-Z0-9_./*+-]*");
+      default = [ ];
+      example = [ "/api/webscrobbler*" ];
+      description = "Caddy path matchers for integration endpoints that bypass Pocket ID; only add paths required by configured integrations.";
+    };
     environmentFile = mkOption {
       type = types.nullOr types.str;
       default = null;
@@ -43,6 +49,26 @@ in
   };
 
   config = mkIf cfg.enable {
+    sops.secrets.multi-scrobbler-env = {
+      sopsFile = lib.snowfall.fs.get-file "secrets/multi-scrobbler.env";
+      format = "dotenv";
+      key = "";
+      owner = config.services.caddy.user;
+      restartUnits = [
+        "caddy.service"
+        "multi-scrobbler.service"
+      ];
+    };
+
+    services.caddy.pocketIdApplications.multiscrobbler = {
+      inherit (cfg) domain;
+      clientIdEnvVar = "$MULTI_SCROBBLER_POCKET_ID_CLIENT_ID";
+      clientSecretEnvVar = "$MULTI_SCROBBLER_POCKET_ID_CLIENT_SECRET";
+    };
+    systemd.services.caddy.serviceConfig.EnvironmentFile = [
+      config.sops.secrets.multi-scrobbler-env.path
+    ];
+
     systemd.services.multi-scrobbler = {
       description = "Multi-scrobbler music scrobbling service";
       wantedBy = [ "multi-user.target" ];
@@ -62,9 +88,10 @@ in
         LogsDirectoryMode = "0700";
         ExecStart = lib.getExe cfg.package;
         Restart = "on-failure";
-      }
-      // lib.optionalAttrs (cfg.environmentFile != null) {
-        EnvironmentFile = cfg.environmentFile;
+        EnvironmentFile = [
+          config.sops.secrets.multi-scrobbler-env.path
+        ]
+        ++ lib.optional (cfg.environmentFile != null) cfg.environmentFile;
       };
     };
 
@@ -72,8 +99,22 @@ in
       logFormat = lib.${namespace}.mkReactionLogFormat cfg.domain;
       extraConfig = ''
         import blackholeCrawlers
-        reverse_proxy 127.0.0.1:${toString cfg.port} {
-          flush_interval -1
+        route {
+          route /caddy-security* {
+            authenticate with multiscrobbler_portal
+          }
+          ${lib.optionalString (cfg.publicPaths != [ ]) ''
+            @integrations path ${lib.concatStringsSep " " cfg.publicPaths}
+            reverse_proxy @integrations 127.0.0.1:${toString cfg.port} {
+              flush_interval -1
+            }
+          ''}
+          route {
+            authorize with multiscrobbler_policy
+            reverse_proxy 127.0.0.1:${toString cfg.port} {
+              flush_interval -1
+            }
+          }
         }
       '';
     };
