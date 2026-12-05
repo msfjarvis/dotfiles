@@ -286,7 +286,11 @@
             }
             {
               type = "html";
-              source = ''<img src="https://msfjarvis.github.io/dotfiles/main.svg" />'';
+              source = ''<img src="https://til.msfjarvis.dev/main.svg" />'';
+            }
+            {
+              type = "html";
+              source = ''<img src="https://til.msfjarvis.dev/network.svg" />'';
             }
           ];
         }
