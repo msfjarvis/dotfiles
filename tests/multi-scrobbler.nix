@@ -23,6 +23,9 @@ in
 assert service.environment.PORT == "12345";
 assert service.environment.BASE_URL == "https://music.tiger-shark.ts.net";
 assert service.serviceConfig.EnvironmentFile == "/run/secrets/scrobbler.env";
+assert service.serviceConfig.DynamicUser;
+assert !(enabled.users.users ? multi-scrobbler);
+assert !(enabled.users.groups ? multi-scrobbler);
 assert service.serviceConfig.StateDirectory == "multi-scrobbler";
 assert service.serviceConfig.ConfigurationDirectory == "multi-scrobbler";
 assert

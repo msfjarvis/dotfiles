@@ -43,12 +43,6 @@ in
   };
 
   config = mkIf cfg.enable {
-    users.users.multi-scrobbler = {
-      isSystemUser = true;
-      group = "multi-scrobbler";
-    };
-    users.groups.multi-scrobbler = { };
-
     systemd.services.multi-scrobbler = {
       description = "Multi-scrobbler music scrobbling service";
       wantedBy = [ "multi-user.target" ];
@@ -59,8 +53,7 @@ in
         BASE_URL = "https://${cfg.domain}.${tailnetDomain}";
       };
       serviceConfig = {
-        User = "multi-scrobbler";
-        Group = "multi-scrobbler";
+        DynamicUser = true;
         StateDirectory = "multi-scrobbler";
         ConfigurationDirectory = "multi-scrobbler";
         LogsDirectory = "multi-scrobbler";
