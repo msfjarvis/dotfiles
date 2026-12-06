@@ -6,13 +6,13 @@
 }:
 buildNpmPackage {
   pname = "phanpy";
-  version = "2026.11.30.d173716-unstable-2026-12-03";
+  version = "2026.11.30.d173716-unstable-2026-12-06";
 
   src = fetchFromGitHub {
     owner = "cheeaun";
     repo = "phanpy";
-    rev = "261e68bf9bf2230ce603a1ab3e94f64d2ce89b7c";
-    hash = "sha256-jO3h71RC8/re4X1m9yJHXaUveOke5mWxAFZBfwxekoY=";
+    rev = "ada90abc6fc6c188c0a50725d6add7db33e1ac7d";
+    hash = "sha256-CmVIj48AkMd9J0l8Md8xyYwjFjHSCJJS56yQq/9uyws=";
   };
 
   patches = [
