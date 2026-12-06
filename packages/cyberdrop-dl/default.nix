@@ -8,13 +8,14 @@ let
   src = fetchFromGitHub {
     owner = "Cyberdrop-DL";
     repo = "cyberdrop-dl";
-    rev = "72819c0689d5ce43d10d12594a7aa53f1802fa0d";
-    hash = "sha256-ZDVQnKduQb2499lp9ZlrqkOhHhw0uwAQdQxOFoxLykM=";
+    fetchSubmodules = true;
+    rev = "85a962dc7a8cf8a31225e397dab9477d9b369280";
+    hash = "sha256-OwsseNYQXaje81P38B4n9j4Bufv8hWItOLQjzWROmOk=";
   };
 in
 python3.pkgs.buildPythonApplication {
   pname = "cyberdrop-dl";
-  version = "10.17.3-unstable-2026-11-30";
+  version = "10.17.3-unstable-2026-12-05";
   inherit src;
 
   pyproject = true;
@@ -22,6 +23,9 @@ python3.pkgs.buildPythonApplication {
   pythonRelaxDeps = true;
 
   postPatch = ''
+    # uv_build cannot package a symlink to a directory.
+    rm cyberdrop_dl/aiosqlite
+    cp -r vendor/aiosqlite/aiosqlite cyberdrop_dl/aiosqlite
     sed -ie 's/requires = \["uv_build[^"]*"]/requires = ["uv_build"]/' pyproject.toml
   '';
 
@@ -68,6 +72,8 @@ python3.pkgs.buildPythonApplication {
 
   pythonImportsCheck = [
     "cyberdrop_dl"
+    "cyberdrop_dl.aiosqlite"
+    "cyberdrop_dl.__main__"
   ];
 
   meta = {
