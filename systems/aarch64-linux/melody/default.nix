@@ -94,7 +94,10 @@ in
       domain = "lurker";
     };
 
-    multi-scrobbler.enable = true;
+    multi-scrobbler = {
+      enable = true;
+      publicPaths = [ "/embed" ];
+    };
 
     phanpy = {
       enable = true;
