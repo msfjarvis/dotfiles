@@ -12,14 +12,7 @@ in
 {
   options.services.${namespace}.karakeep = {
     enable = lib.mkEnableOption "Karakeep bookmark manager";
-    mcpTunnel = {
-      enable = lib.mkEnableOption "OpenAI tunnel for the Karakeep MCP server";
-      environmentFile = lib.mkOption {
-        type = lib.types.str;
-        default = "/var/lib/karakeep-mcp-tunnel.env";
-        description = "Root-readable environment file containing CONTROL_PLANE_API_KEY, CONTROL_PLANE_TUNNEL_ID and KARAKEEP_API_KEY.";
-      };
-    };
+    mcpTunnel.enable = lib.mkEnableOption "OpenAI tunnel for the Karakeep MCP server";
     domain = lib.mkOption {
       type = lib.types.str;
       description = "Public hostname for Karakeep.";
@@ -33,6 +26,12 @@ in
       owner = "karakeep";
       group = "karakeep";
       format = "dotenv";
+    };
+
+    sops.secrets.karakeep-mcp-tunnel = lib.mkIf cfg.mcpTunnel.enable {
+      sopsFile = lib.snowfall.fs.get-file "secrets/karakeep-mcp-tunnel.env";
+      format = "dotenv";
+      restartUnits = [ "karakeep-mcp-tunnel.service" ];
     };
 
     services.karakeep = {
@@ -58,7 +57,6 @@ in
         "karakeep-web.service"
       ];
       wants = [ "network-online.target" ];
-      unitConfig.ConditionPathExists = cfg.mcpTunnel.environmentFile;
       environment = {
         KARAKEEP_API_ADDR = "http://127.0.0.1:${toString ports.karakeep}";
         MCP_STDIO_FAILURE_POLICY = "exit";
@@ -66,7 +64,7 @@ in
       };
       serviceConfig = {
         DynamicUser = true;
-        EnvironmentFile = cfg.mcpTunnel.environmentFile;
+        EnvironmentFile = config.sops.secrets.karakeep-mcp-tunnel.path;
         ExecStart = "${lib.getExe pkgs.${namespace}.openai-tunnel-client} run --mcp.command=${
           lib.getExe pkgs.${namespace}.karakeep-mcp
         }";
