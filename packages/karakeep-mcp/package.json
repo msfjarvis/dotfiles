@@ -1,0 +1,8 @@
+{
+  "name": "karakeep-mcp-package",
+  "version": "0.36.0",
+  "private": true,
+  "dependencies": {
+    "@karakeep/mcp": "0.36.0"
+  }
+}

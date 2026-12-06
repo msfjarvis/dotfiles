@@ -12,7 +12,9 @@ declare -a ALL_PACKAGES=(
   glance
   gphotos-cdp
   katbin
+  karakeep-mcp
   linkleaner
+  openai-tunnel-client
   # No idea why this doesn't like the update script
   # markfmt
   patreon-dl
@@ -48,6 +50,17 @@ else
 fi
 
 for PACKAGE in "${PACKAGES_TO_BUILD[@]}"; do
+  if [[ "${PACKAGE}" == karakeep-mcp || "${PACKAGE}" == openai-tunnel-client ]]; then
+    bash "./packages/${PACKAGE}/update.sh" "${VERSION}"
+    if ! git diff --quiet -- "packages/${PACKAGE}"; then
+      if [ -z "${NO_BUILD}" ]; then
+        nix build ".#${PACKAGE}"
+      fi
+      git add "packages/${PACKAGE}"
+      git commit -m "chore(${PACKAGE}): update package"
+    fi
+    continue
+  fi
   declare -a PARAMS=("${BASE_PARAMS[@]}")
   PPARAMS="${EXTRA_PARAMS["${PACKAGE}"]:-}"
   if [[ -n ${PPARAMS} ]]; then

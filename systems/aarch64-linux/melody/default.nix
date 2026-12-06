@@ -86,6 +86,7 @@ in
     karakeep = {
       enable = true;
       domain = "later.msfjarvis.dev";
+      mcpTunnel.enable = true;
     };
 
     lurker = {

@@ -61,7 +61,7 @@ jobs:
       - name: Check for updates of given package
         shell: bash
         if: "github.event.inputs.package != null || github.event.action == 'package-bump'"
-        run: nix-shell -p nix-update git --run "./update.sh ${PACKAGE_NAME} ${VERSION}"
+        run: nix-shell -p nix-update git nodejs jq curl --run "./update.sh ${PACKAGE_NAME} ${VERSION}"
         env:
           CACHE_CMD: "attic push ${{ matrix.cache }}"
           PACKAGE_NAME: ${{ github.event.inputs.package || github.event.client_payload.package_name }}
@@ -69,7 +69,7 @@ jobs:
       - name: Check for updates
         shell: bash
         if: "github.event.inputs.package == null"
-        run: nix-shell -p nix-update git --run ./update.sh
+        run: nix-shell -p nix-update git nodejs jq curl --run ./update.sh
         env:
           CACHE_CMD: "attic push ${{ matrix.cache }}"
       - name: Bump llm-agents.nix input
