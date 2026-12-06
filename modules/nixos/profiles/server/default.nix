@@ -135,7 +135,7 @@ in
       loginServer = {
         enable = !cfg.microVM;
         accounts.msfjarvis.principals = [ "tailscale:msfjarvis@gmail.com" ];
-        socketActivation = !cfg.microVM;
+        socketActivation = false;
         tailscaleServe.enable = !cfg.microVM;
       };
     };
