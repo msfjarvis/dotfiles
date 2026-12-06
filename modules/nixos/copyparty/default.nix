@@ -104,6 +104,9 @@ in
         re-maxage = 3600;
         stats = true;
         rproxy = 1;
+        vc-url = "https://api.copyparty.eu/advisories";
+        vc-age = 6;
+        vc-exit = true;
       }
       // cfg.extraSettings;
     };
