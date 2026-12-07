@@ -4,7 +4,7 @@
   fetchFromGitHub,
 }:
 let
-  version = "0.8.8-unstable-2026-11-29";
+  version = "0.8.8-unstable-2026-12-07";
 in
 buildGoModule {
   pname = "glance";
@@ -13,8 +13,8 @@ buildGoModule {
   src = fetchFromGitHub {
     owner = "glanceapp";
     repo = "glance";
-    rev = "287788a31b84e2c71996b8b0aa0f3f398b794dd1";
-    hash = "sha256-zPkO2cqGV8sxfkyoZrXs6ugAUdA9jvBc5cwSklw8sg8=";
+    rev = "e18ac7a0513ada1a88d878a545801509bcec7695";
+    hash = "sha256-pHA6Ylhibrxl4LxNG+EUukGMXOTRNxcSoXJ5gwWaCjM=";
   };
 
   patches = [
