@@ -6,6 +6,7 @@ NixOS packages for personal use.
 - [adx] : Rust tool to poll Google Maven for AndroidX packages and their latest versions
 - [boop-gtk] : A scriptable scratchpad for developers
 - [caddy-with-plugins] : Personal distribution of Caddy with plugins of my choosing
+- [calmail-mcp] : MCP server for CalDAV calendars and IMAP mail
 - [clipboard-substitutor] : Rust CLI to listen to clipboard events and perform operations on the copied text
 - [cyberdrop-dl] : Downloader for CyberDrop and other archive sites
 - [diffuse-bin] : Java tool to diff between APKs, AARs and JARs
@@ -29,6 +30,7 @@ NixOS packages for personal use.
 [adx]: https://msfjarvis.dev/g/androidx-release-watcher
 [boop-gtk]: https://msfjarvis.dev/g/boop-gtk
 [caddy-with-plugins]: https://github.com/NixOS/nixpkgs/blob/77b584d61ff80b4cef9245829a6f1dfad5afdfa3/pkgs/by-name/ca/caddy/package.nix#L82
+[calmail-mcp]: https://git.msfjarvis.dev/msfjarvis/acceptable-vibes/src/branch/main/calmail-mcp
 [clipboard-substitutor]: https://msfjarvis.dev/g/clipboard-substitutor
 [cyberdrop-dl]: https://github.com/jbsparrow/cyberdropdownloader
 [diffuse-bin]: https://github.com/JakeWharton/diffuse
