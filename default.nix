@@ -86,6 +86,7 @@ in
   adx = callPackage ./packages/adx { };
   boop-gtk = callPackage ./packages/boop-gtk { };
   caddy-with-plugins = callPackage ./packages/caddy-with-plugins { };
+  calmail-mcp = callPackage ./packages/calmail-mcp { };
   clipboard-substitutor = callPackage ./packages/clipboard-substitutor { };
   cyberdrop-dl = callPackage ./packages/cyberdrop-dl { };
   diffuse-bin = callPackage ./packages/diffuse-bin { };

@@ -5,6 +5,7 @@ set -euxo pipefail
 declare -a ALL_PACKAGES=(
   adbear
   adx
+  calmail-mcp
   clipboard-substitutor
   cyberdrop-dl
   gallery-dl-unstable
@@ -26,6 +27,7 @@ declare -a ALL_PACKAGES=(
 )
 
 declare -r -A EXTRA_PARAMS=(
+  ["calmail-mcp"]="--version=branch"
   ["cyberdrop-dl"]="--version=branch"
   ["forge"]="--version=branch"
   ["gallery-dl-unstable"]="--version=branch"
