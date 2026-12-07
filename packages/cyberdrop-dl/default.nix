@@ -9,13 +9,13 @@ let
     owner = "Cyberdrop-DL";
     repo = "cyberdrop-dl";
     fetchSubmodules = true;
-    rev = "85a962dc7a8cf8a31225e397dab9477d9b369280";
-    hash = "sha256-OwsseNYQXaje81P38B4n9j4Bufv8hWItOLQjzWROmOk=";
+    rev = "d84f1c4b3ef61855704833638a4b03c0cbe09db9";
+    hash = "sha256-BMa6GkfCplebDBSVxLGFVipHWqMJcRsvxkx1fDRkGJk=";
   };
 in
 python3.pkgs.buildPythonApplication {
   pname = "cyberdrop-dl";
-  version = "10.17.3-unstable-2026-12-05";
+  version = "10.17.3-unstable-2026-12-06";
   inherit src;
 
   pyproject = true;
