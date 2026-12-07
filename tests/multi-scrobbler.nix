@@ -3,15 +3,15 @@ let
   enabled =
     (system.extendModules {
       modules = [
-        {
+        ({ lib, ... }: {
           services.jarvis.multi-scrobbler = {
             enable = true;
             port = 12345;
             domain = "music.example.com";
             environmentFile = "/run/secrets/scrobbler.env";
-            publicPaths = [ "/api/webscrobbler*" ];
+            publicPaths = lib.mkForce [ "/api/webscrobbler*" ];
           };
-        }
+        })
       ];
     }).config;
   disabled =
@@ -31,7 +31,14 @@ let
   host = enabled.services.caddy.virtualHosts."https://music.example.com";
   defaults =
     (system.extendModules {
-      modules = [ { services.jarvis.multi-scrobbler.enable = true; } ];
+      modules = [
+        ({ lib, ... }: {
+          services.jarvis.multi-scrobbler = {
+            enable = true;
+            publicPaths = lib.mkForce [ ];
+          };
+        })
+      ];
     }).config;
 in
 assert system.pkgs.lib.versionAtLeast system.pkgs.multi-scrobbler.version "0.21.4";
