@@ -75,6 +75,10 @@ in
       enable = false;
     };
 
+    calmail-mcp = {
+      enable = true;
+    };
+
     geoipupdate = {
       enable = true;
     };
