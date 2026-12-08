@@ -41,6 +41,12 @@ let
       ];
     }).config;
 in
+assert
+  system.config.services.jarvis.multi-scrobbler.publicPaths == [
+    "/embed"
+    "/assets/*"
+    "/api/dashboard"
+  ];
 assert system.pkgs.lib.versionAtLeast system.pkgs.multi-scrobbler.version "0.21.4";
 assert (overlay { } { multi-scrobbler = current; }).multi-scrobbler == current;
 assert service.environment.AUTH_MODE == "disabled";

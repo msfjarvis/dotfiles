@@ -100,7 +100,11 @@ in
 
     multi-scrobbler = {
       enable = true;
-      publicPaths = [ "/embed" ];
+      publicPaths = [
+        "/embed"
+        "/assets/*"
+        "/api/dashboard"
+      ];
     };
 
     phanpy = {
