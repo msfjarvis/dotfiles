@@ -15,16 +15,15 @@ buildNpmPackage {
     hash = "sha256-CmVIj48AkMd9J0l8Md8xyYwjFjHSCJJS56yQq/9uyws=";
   };
 
-  patches = [
-    # Rebased copy of PR 1096
-    ./0001-add-a-2-in-1-fav-boost-button.patch
-    # Fix for the scrolling bug
-    ./0002-fix-carousel-make-carousels-focusable-so-keyboard-sc.patch
-  ];
-
   npmDepsHash = "sha256-IZ7zUIBbWqJw1lQ/wbfbDx2+L6iGKmPmDWVK6mf8748=";
 
   postPatch = ''
+    # Apply patches here so nix-update can refresh npmDepsHash before building.
+    # Rebased copy of PR 1096.
+    patch -p1 < ${./0001-add-a-2-in-1-fav-boost-button.patch}
+    # Fix for the scrolling bug.
+    patch -p1 < ${./0002-fix-carousel-make-carousels-focusable-so-keyboard-sc.patch}
+
     substituteInPlace vite.config.js \
       --replace-fail "            name: 'messages:extract:clean'," $'            name: \'messages:extract:clean\',\n            build: false,'
   '';
