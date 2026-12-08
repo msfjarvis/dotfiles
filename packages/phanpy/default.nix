@@ -6,16 +6,16 @@
 }:
 buildNpmPackage {
   pname = "phanpy";
-  version = "2026.11.30.d173716-unstable-2026-12-06";
+  version = "2026.11.30.d173716-unstable-2026-12-08";
 
   src = fetchFromGitHub {
     owner = "cheeaun";
     repo = "phanpy";
-    rev = "ada90abc6fc6c188c0a50725d6add7db33e1ac7d";
-    hash = "sha256-CmVIj48AkMd9J0l8Md8xyYwjFjHSCJJS56yQq/9uyws=";
+    rev = "01a6904ed7c152c5b8fdf36711290fa295c39fd4";
+    hash = "sha256-k95+Us68uA6XuwqKYWR5MIElebJDYSjM/DGjhajb9iA=";
   };
 
-  npmDepsHash = "sha256-IZ7zUIBbWqJw1lQ/wbfbDx2+L6iGKmPmDWVK6mf8748=";
+  npmDepsHash = "sha256-IOhkmltElTerG/QzMqbhZGhT8neoRa9uplwK7TZxc4o=";
 
   postPatch = ''
     # Apply patches here so nix-update can refresh npmDepsHash before building.
