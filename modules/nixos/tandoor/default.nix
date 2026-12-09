@@ -25,7 +25,7 @@ in
 
   config = mkIf cfg.enable {
     sops.secrets.tandoor = {
-      sopsFile = lib.snowfall.fs.get-file "secrets/tandoor.env";
+      sopsFile = lib.snowfall.fs.get-file "secrets/stowed/tandoor.env";
       format = "dotenv";
       owner = config.services.tandoor-recipes.user;
       inherit (config.services.tandoor-recipes) group;

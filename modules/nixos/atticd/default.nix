@@ -33,7 +33,7 @@ in
         ''
       ));
     sops.secrets.atticd = {
-      sopsFile = lib.snowfall.fs.get-file "secrets/atticd.env";
+      sopsFile = lib.snowfall.fs.get-file "secrets/${config.networking.hostName}/atticd/secrets.env";
       format = "dotenv";
     };
     services.postgresql = {

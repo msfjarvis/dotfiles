@@ -160,7 +160,7 @@ in
     services.resolved.enable = true;
 
     sops.secrets.server-oauth-secret = {
-      sopsFile = lib.snowfall.fs.get-file "secrets/tailscale.yaml";
+      sopsFile = lib.snowfall.fs.get-file "secrets/${config.networking.hostName}/tailscale/secrets.yaml";
       owner = "msfjarvis";
     };
     services.tailscale = {

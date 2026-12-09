@@ -32,7 +32,7 @@ in
 
   config = mkIf cfg.enable {
     sops.secrets.calibre-web-caddy-env = {
-      sopsFile = lib.snowfall.fs.get-file "secrets/calibre-web.env";
+      sopsFile = lib.snowfall.fs.get-file "secrets/stowed/calibre-web.env";
       format = "dotenv";
       owner = config.services.caddy.user;
       restartUnits = [ "caddy.service" ];

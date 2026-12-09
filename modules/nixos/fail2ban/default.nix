@@ -133,12 +133,12 @@ in
     (mkIf giteaCfg.enable (caddy404Jail "gitea" giteaCfg.domain))
     (mkIf cfg.cloudflare.enable {
       sops.secrets.cloudflare-fail2ban-token = {
-        sopsFile = lib.snowfall.fs.get-file "secrets/cloudflare/fail2ban.yaml";
+        sopsFile = lib.snowfall.fs.get-file "secrets/${config.networking.hostName}/cloudflare-fail2ban/secrets.yaml";
         format = "yaml";
         key = "token";
       };
       sops.secrets.cloudflare-fail2ban-zone-id = {
-        sopsFile = lib.snowfall.fs.get-file "secrets/cloudflare/fail2ban.yaml";
+        sopsFile = lib.snowfall.fs.get-file "secrets/${config.networking.hostName}/cloudflare-fail2ban/secrets.yaml";
         format = "yaml";
         key = "zone_id";
       };

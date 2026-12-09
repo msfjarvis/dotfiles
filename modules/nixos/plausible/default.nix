@@ -36,10 +36,10 @@ in
     };
 
     sops.secrets.plausible-secret = {
-      sopsFile = lib.snowfall.fs.get-file "secrets/plausible.yaml";
+      sopsFile = lib.snowfall.fs.get-file "secrets/stowed/plausible.yaml";
     };
     sops.secrets.plausible-smtp-pass = {
-      sopsFile = lib.snowfall.fs.get-file "secrets/plausible.yaml";
+      sopsFile = lib.snowfall.fs.get-file "secrets/stowed/plausible.yaml";
     };
     services.plausible = {
       enable = true;

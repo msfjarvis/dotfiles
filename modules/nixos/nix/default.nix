@@ -21,7 +21,7 @@
     };
 
     sops.secrets.nix-netrc-file = {
-      sopsFile = lib.snowfall.fs.get-file "secrets/nix-cache.yaml";
+      sopsFile = lib.snowfall.fs.get-file "secrets/${config.networking.hostName}/nix-cache/secrets.yaml";
       format = "yaml";
       key = "netrc-file";
     };

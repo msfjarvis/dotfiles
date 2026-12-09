@@ -64,7 +64,7 @@ in
     };
 
     sops.secrets.vaultwarden = {
-      sopsFile = lib.snowfall.fs.get-file "secrets/vaultwarden.env";
+      sopsFile = lib.snowfall.fs.get-file "secrets/${config.networking.hostName}/vaultwarden/secrets.env";
       owner = "vaultwarden";
       group = "vaultwarden";
       format = "dotenv";

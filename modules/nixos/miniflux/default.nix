@@ -53,7 +53,7 @@ in
 
     sops.secrets.feed-auth = {
       owner = config.users.users.miniflux.name;
-      sopsFile = lib.snowfall.fs.get-file "secrets/feed-auth.env";
+      sopsFile = lib.snowfall.fs.get-file "secrets/${config.networking.hostName}/feed-auth/secrets.env";
       format = "dotenv";
       restartUnits = [ "miniflux.service" ];
     };

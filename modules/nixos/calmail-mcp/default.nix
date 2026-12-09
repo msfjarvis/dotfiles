@@ -15,7 +15,7 @@ in
 
   config = lib.mkIf cfg.enable {
     sops.secrets.calmail-mcp-tunnel = {
-      sopsFile = lib.snowfall.fs.get-file "secrets/calmail-mcp-tunnel.env";
+      sopsFile = lib.snowfall.fs.get-file "secrets/${config.networking.hostName}/calmail-mcp-tunnel/secrets.env";
       format = "dotenv";
       key = "";
       restartUnits = [ "calmail-mcp-tunnel.service" ];

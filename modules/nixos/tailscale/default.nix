@@ -41,7 +41,7 @@ in
     };
 
     sops.secrets.tailscale-exporter = {
-      sopsFile = lib.snowfall.fs.get-file "secrets/tailscale-prometheus.env";
+      sopsFile = lib.snowfall.fs.get-file "secrets/${config.networking.hostName}/tailscale-prometheus/secrets.env";
       owner = config.services.prometheus.exporters.tailscale.user;
       group = config.services.prometheus.exporters.tailscale.group;
       format = "dotenv";

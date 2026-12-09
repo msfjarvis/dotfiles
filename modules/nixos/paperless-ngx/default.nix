@@ -35,7 +35,7 @@ in
     };
 
     sops.secrets.paperless-ngx = {
-      sopsFile = lib.snowfall.fs.get-file "secrets/paperless.env";
+      sopsFile = lib.snowfall.fs.get-file "secrets/${config.networking.hostName}/paperless/secrets.env";
       format = "dotenv";
       owner = config.services.paperless.user;
     };

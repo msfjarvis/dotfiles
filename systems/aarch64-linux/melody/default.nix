@@ -53,7 +53,7 @@ in
   ];
 
   sops.secrets.bookorbit = {
-    sopsFile = lib.snowfall.fs.get-file "secrets/bookorbit.env";
+    sopsFile = lib.snowfall.fs.get-file "secrets/melody/bookorbit/secrets.env";
     format = "dotenv";
   };
 

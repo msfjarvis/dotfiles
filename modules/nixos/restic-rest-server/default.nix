@@ -43,7 +43,7 @@ in
     };
 
     sops.secrets.restic_repo_password = {
-      sopsFile = lib.snowfall.fs.get-file "secrets/restic/password.yaml";
+      sopsFile = lib.snowfall.fs.get-file "secrets/${config.networking.hostName}/restic-password/secrets.yaml";
       owner = "prometheus";
       group = "prometheus";
     };

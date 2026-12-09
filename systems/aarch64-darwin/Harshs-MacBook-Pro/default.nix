@@ -17,6 +17,8 @@
   environment.systemPackages = with pkgs; [
     pkgs.${namespace}.adbear
     pkgs.${namespace}.adx
+    age
+    age-plugin-yubikey
     bun
     coreutils
     cloudflared

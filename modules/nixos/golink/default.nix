@@ -15,7 +15,7 @@ in
   };
   config = mkIf cfg.enable {
     sops.secrets.golink-tsauthkey = {
-      sopsFile = lib.snowfall.fs.get-file "secrets/tailscale.yaml";
+      sopsFile = lib.snowfall.fs.get-file "secrets/${config.networking.hostName}/tailscale/secrets.yaml";
       owner = config.services.golink.user;
       key = "golink-tsauthkey";
       restartUnits = [ "golink.service" ];

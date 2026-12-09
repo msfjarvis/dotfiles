@@ -50,7 +50,7 @@ in
 
   config = mkIf cfg.enable {
     sops.secrets.multi-scrobbler-env = {
-      sopsFile = lib.snowfall.fs.get-file "secrets/multi-scrobbler.env";
+      sopsFile = lib.snowfall.fs.get-file "secrets/${config.networking.hostName}/multi-scrobbler/secrets.env";
       format = "dotenv";
       key = "";
       owner = config.services.caddy.user;

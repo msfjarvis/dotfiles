@@ -61,10 +61,10 @@ in
   ];
 
   sops.secrets.wireless-secrets = {
-    sopsFile = lib.snowfall.fs.get-file "secrets/wireless.yaml";
+    sopsFile = lib.snowfall.fs.get-file "secrets/matara/wireless/secrets.yaml";
   };
   sops.secrets.qui-session-secret = {
-    sopsFile = lib.snowfall.fs.get-file "secrets/qui-session-secret.yaml";
+    sopsFile = lib.snowfall.fs.get-file "secrets/matara/qui-session-secret/secrets.yaml";
   };
   networking.hostName = "matara";
   networking = {

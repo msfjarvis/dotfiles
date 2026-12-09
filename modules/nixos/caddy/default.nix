@@ -78,7 +78,7 @@ in
     };
 
     sops.secrets.services-oauth-secret-env = {
-      sopsFile = lib.snowfall.fs.get-file "secrets/tailscale.yaml";
+      sopsFile = lib.snowfall.fs.get-file "secrets/${config.networking.hostName}/tailscale/secrets.yaml";
       owner = config.services.caddy.user;
     };
     services.caddy = {

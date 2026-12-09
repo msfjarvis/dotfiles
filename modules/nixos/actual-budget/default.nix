@@ -35,7 +35,7 @@ in
     };
 
     sops.secrets.actual-budget = {
-      sopsFile = lib.snowfall.fs.get-file "secrets/actual-budget.env";
+      sopsFile = lib.snowfall.fs.get-file "secrets/${config.networking.hostName}/actual-budget/secrets.env";
       format = "dotenv";
       restartUnits = [ "actual.service" ];
     };

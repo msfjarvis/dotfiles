@@ -1,7 +1,7 @@
 { config, lib, ... }:
 {
   sops.secrets.cf-tunnel-cert = {
-    sopsFile = lib.snowfall.fs.get-file "secrets/cloudflare/tunnel-cert.pem";
+    sopsFile = lib.snowfall.fs.get-file "secrets/${config.networking.hostName}/cloudflare-tunnel-cert/secrets.pem";
     format = "binary";
   };
   services.cloudflared = {

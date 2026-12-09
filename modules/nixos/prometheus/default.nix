@@ -100,11 +100,11 @@ in
     sops.secrets = mkMerge [
       {
         prometheus-alertmanager = {
-          sopsFile = lib.snowfall.fs.get-file "secrets/alertmanager.env";
+          sopsFile = lib.snowfall.fs.get-file "secrets/${config.networking.hostName}/alertmanager/secrets.env";
           format = "dotenv";
         };
         kuma-watchdog-url = {
-          sopsFile = lib.snowfall.fs.get-file "secrets/monitors.yaml";
+          sopsFile = lib.snowfall.fs.get-file "secrets/${config.networking.hostName}/monitors/secrets.yaml";
           format = "yaml";
           key = lib.toUpper config.networking.hostName + "_PUSH_MONITOR_URL";
           group = "alertmanager-secrets";
@@ -114,14 +114,14 @@ in
       }
       (mkIf cfg.grafana.enable {
         grafana_oauth_client_id = {
-          sopsFile = lib.snowfall.fs.get-file "secrets/grafana.yaml";
+          sopsFile = lib.snowfall.fs.get-file "secrets/${config.networking.hostName}/grafana/secrets.yaml";
           owner = "grafana";
           restartUnits = [ "grafana.service" ];
         };
       })
       (mkIf cfg.grafana.enable {
         grafana_oauth_client_secret = {
-          sopsFile = lib.snowfall.fs.get-file "secrets/grafana.yaml";
+          sopsFile = lib.snowfall.fs.get-file "secrets/${config.networking.hostName}/grafana/secrets.yaml";
           owner = "grafana";
           restartUnits = [ "grafana.service" ];
         };

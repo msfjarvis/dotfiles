@@ -38,7 +38,7 @@ in
       ];
     };
     sops.secrets.r2-postgres-env = {
-      sopsFile = lib.snowfall.fs.get-file "secrets/restic/r2-postgresql-auth.env";
+      sopsFile = lib.snowfall.fs.get-file "secrets/${config.networking.hostName}/restic-r2-postgresql-auth/secrets.env";
       format = "dotenv";
     };
     services.restic.backups.postgresql = {

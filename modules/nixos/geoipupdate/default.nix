@@ -18,7 +18,7 @@ in
   };
   config = mkIf cfg.enable {
     sops.secrets.geoipupdate-license = {
-      sopsFile = lib.snowfall.fs.get-file "secrets/maxmind-geoip.txt";
+      sopsFile = lib.snowfall.fs.get-file "secrets/${config.networking.hostName}/maxmind-geoip/secrets.txt";
       format = "binary";
     };
     services = {

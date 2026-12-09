@@ -11,6 +11,7 @@ let
 in
 {
   networking.hostName = "stash";
+  sops.secrets = lib.mkForce { };
 
   profiles.${namespace}.microvm-guest = {
     enable = true;
