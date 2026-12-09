@@ -80,6 +80,7 @@ in
     sops.secrets.services-oauth-secret-env = {
       sopsFile = lib.snowfall.fs.get-file "secrets/${config.networking.hostName}/tailscale/secrets.yaml";
       owner = config.services.caddy.user;
+      restartUnits = [ "caddy.service" ];
     };
     services.caddy = {
       enableReload = false; # I think caddy-tailscale breaks this

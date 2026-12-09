@@ -91,21 +91,12 @@ in
     yt-dlp
   ];
 
-  sops.templates.chrome-cdp-caddy-env = {
-    owner = config.services.caddy.user;
-    content = ''
-      CHROME_CDP_TS_AUTHKEY=${config.sops.placeholder.server-oauth-secret}
-    '';
-  };
-  systemd.services.caddy.serviceConfig.EnvironmentFile = [
-    config.sops.templates.chrome-cdp-caddy-env.path
-  ];
-
   services.caddy = {
     enable = true;
     applyDefaults = true;
     tailscaleNodes.chrome-cdp = {
       tags = [ "tag:chrome-cdp" ];
+      # Set in services-oauth-secret-env alongside Caddy's own credential.
       authKeyEnv = "CHROME_CDP_TS_AUTHKEY";
     };
     virtualHosts = {
