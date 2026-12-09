@@ -98,15 +98,7 @@ in
       domain = "lurker";
     };
 
-    multi-scrobbler = {
-      enable = true;
-      publicPaths = [
-        "/embed"
-        "/assets/*"
-        "/api/components"
-        "/api/dashboard"
-      ];
-    };
+    multi-scrobbler.enable = true;
 
     phanpy = {
       enable = true;

@@ -3,13 +3,12 @@ let
   enabled =
     (system.extendModules {
       modules = [
-        ({ lib, ... }: {
+        (_: {
           services.jarvis.multi-scrobbler = {
             enable = true;
             port = 12345;
             domain = "music.example.com";
             environmentFile = "/run/secrets/scrobbler.env";
-            publicPaths = lib.mkForce [ "/api/webscrobbler*" ];
           };
         })
       ];
@@ -32,22 +31,12 @@ let
   defaults =
     (system.extendModules {
       modules = [
-        ({ lib, ... }: {
-          services.jarvis.multi-scrobbler = {
-            enable = true;
-            publicPaths = lib.mkForce [ ];
-          };
+        (_: {
+          services.jarvis.multi-scrobbler.enable = true;
         })
       ];
     }).config;
 in
-assert
-  system.config.services.jarvis.multi-scrobbler.publicPaths == [
-    "/embed"
-    "/assets/*"
-    "/api/components"
-    "/api/dashboard"
-  ];
 assert system.pkgs.lib.versionAtLeast system.pkgs.multi-scrobbler.version "0.21.4";
 assert (overlay { } { multi-scrobbler = current; }).multi-scrobbler == current;
 assert service.environment.PORT == "12345";
@@ -60,29 +49,19 @@ assert
     defaults.services.caddy.virtualHosts."https://listen.msfjarvis.dev".extraConfig
   );
 assert enabled.sops.secrets.multi-scrobbler-env.key == "";
-assert
-  enabled.sops.secrets.multi-scrobbler-env.restartUnits == [
-    "caddy.service"
-    "multi-scrobbler.service"
-  ];
+assert enabled.sops.secrets.multi-scrobbler-env.restartUnits == [ "multi-scrobbler.service" ];
 assert
   service.serviceConfig.EnvironmentFile == [
     "/run/secrets/multi-scrobbler-env"
     "/run/secrets/scrobbler.env"
   ];
-assert builtins.elem "/run/secrets/multi-scrobbler-env"
-  enabled.systemd.services.caddy.serviceConfig.EnvironmentFile;
 assert
-  enabled.services.caddy.pocketIdApplications.multiscrobbler.clientIdEnvVar
-  == "$MULTI_SCROBBLER_POCKET_ID_CLIENT_ID";
-assert
-  builtins.match ".*authenticate with multiscrobbler_portal.*authorize with multiscrobbler_policy.*" (
-    builtins.replaceStrings [ "\n" ] [ " " ] host.extraConfig
-  ) != null;
-assert
-  builtins.match ".*@integrations path /api/webscrobbler\\*.*" (
-    builtins.replaceStrings [ "\n" ] [ " " ] host.extraConfig
-  ) != null;
+  !(builtins.elem "/run/secrets/multi-scrobbler-env" enabled.systemd.services.caddy.serviceConfig.EnvironmentFile);
+assert !(enabled.services.caddy.pocketIdApplications ? multiscrobbler);
+assert !(system.pkgs.lib.hasInfix "authenticate" host.extraConfig);
+assert !(system.pkgs.lib.hasInfix "authorize" host.extraConfig);
+assert enabled.sops.secrets.multi-scrobbler-env.owner == null;
+assert enabled.sops.secrets.multi-scrobbler-env.uid == 0;
 assert service.serviceConfig.DynamicUser;
 assert !(enabled.users.users ? multi-scrobbler);
 assert !(enabled.users.groups ? multi-scrobbler);
