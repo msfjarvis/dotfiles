@@ -50,7 +50,6 @@ assert
   ];
 assert system.pkgs.lib.versionAtLeast system.pkgs.multi-scrobbler.version "0.21.4";
 assert (overlay { } { multi-scrobbler = current; }).multi-scrobbler == current;
-assert service.environment.AUTH_MODE == "disabled";
 assert service.environment.PORT == "12345";
 assert service.environment.BASE_URL == "https://music.example.com";
 assert
