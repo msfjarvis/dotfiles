@@ -67,7 +67,37 @@ in
     systemd.services.caddy = {
       after = [ "tailscaled-autoconnect.service" ];
       wants = [ "tailscaled-autoconnect.service" ];
-      serviceConfig.RestartPreventExitStatus = lib.mkForce "";
+      serviceConfig = {
+        RestartPreventExitStatus = lib.mkForce "";
+        ProtectSystem = "strict";
+        ProtectHome = true;
+        PrivateTmp = true;
+        PrivateDevices = true;
+        ProtectClock = true;
+        ProtectControlGroups = true;
+        ProtectHostname = true;
+        ProtectKernelLogs = true;
+        ProtectKernelModules = true;
+        ProtectKernelTunables = true;
+        RestrictNamespaces = true;
+        RestrictRealtime = true;
+        RestrictSUIDSGID = true;
+        LockPersonality = true;
+        MemoryDenyWriteExecute = false;
+        CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" ];
+        AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
+        SystemCallFilter = [
+          "@system-service"
+          "~@privileged"
+        ];
+        RestrictAddressFamilies = [
+          "AF_UNIX"
+          "AF_INET"
+          "AF_INET6"
+          "AF_NETLINK"
+        ];
+        ReadWritePaths = [ "/var/log/caddy" ];
+      };
     };
 
     # Disable MPTCP for CVE-2026-98432
