@@ -103,6 +103,7 @@ in
       publicPaths = [
         "/embed"
         "/assets/*"
+        "/api/components"
         "/api/dashboard"
       ];
     };

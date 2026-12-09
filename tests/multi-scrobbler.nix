@@ -45,6 +45,7 @@ assert
   system.config.services.jarvis.multi-scrobbler.publicPaths == [
     "/embed"
     "/assets/*"
+    "/api/components"
     "/api/dashboard"
   ];
 assert system.pkgs.lib.versionAtLeast system.pkgs.multi-scrobbler.version "0.21.4";
