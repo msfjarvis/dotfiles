@@ -100,19 +100,6 @@
     RunAtLoad = true;
   };
 
-  launchd.daemons.keep-awake.serviceConfig = {
-    ProgramArguments = [
-      "/bin/sh"
-      "-c"
-      ''
-        /usr/bin/pmset -a disablesleep 1 || exit 1
-        exec /usr/bin/caffeinate -i -s
-      ''
-    ];
-    RunAtLoad = true;
-    KeepAlive = true;
-  };
-
   # Only accept SSH logins for the primary user from the LAN or Tailscale.
   services.openssh = {
     enable = true;
