@@ -13,8 +13,8 @@ buildGoModule {
   src = fetchFromGitHub {
     owner = "glanceapp";
     repo = "glance";
-    rev = "564efbfa5defb9451bd9a6efd01a99d8dbe21973";
-    hash = "sha256-tz4DzD1/kzMidoHQw9GeBbiFXBDegSndwqj+n+eOCsg=";
+    rev = "2f28f8882da91fd3300aff77366346109e0968f4";
+    hash = "sha256-SD+9W174sfxF0Hplc7PNO42dr6FKpji+Tjb9gjV2uoU=";
   };
 
   patches = [
