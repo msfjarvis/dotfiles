@@ -6,7 +6,7 @@
   };
 
   profiles.${namespace} = {
-    ghostty.enable = true;
+    ghostty.enable = false;
     pi.enable = true;
   };
 
