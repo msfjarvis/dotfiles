@@ -6,9 +6,9 @@ task="${1:-test}"
 
 # These are Rex host labels, not SSH hostnames. Add other NixOS hosts here.
 hosts=(
-  matara-rex.tiger-shark.ts.net
-  melody-rex.tiger-shark.ts.net
-  wailord-rex.tiger-shark.ts.net
+  https://matara.tiger-shark.ts.net:7297
+  https://melody.tiger-shark.ts.net:7297
+  https://wailord.tiger-shark.ts.net:7297
 )
 session_label=nixos-fanout
 command="cd ~/git-repos/dotfiles && git pull && ./x ${task}"
