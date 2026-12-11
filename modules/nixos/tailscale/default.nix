@@ -12,6 +12,7 @@ let
     "harshs-macbook-pro"
     "michi"
     "rax-pixel-8"
+    "rex"
   ];
   offlineAllowed = "(${lib.concatStringsSep "|" offlineAllowedDevices})(\\.${
     lib.escapeRegex lib.${namespace}.tailnetDomain
