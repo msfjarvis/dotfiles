@@ -1,0 +1,48 @@
+--- a/collector/tailscale/devices.go
++++ b/collector/tailscale/devices.go
+@@ -14,6 +14,12 @@
+ const devicesSubsystem = "devices"
+ 
+ var (
++	devicesTagDesc = newDesc(
++		devicesSubsystem,
++		"tag",
++		"Tag applied to a device",
++		[]string{"id", "tag"},
++	)
+ 	deviceesInfoDesc = newDesc(
+ 		devicesSubsystem,
+ 		"info",
+@@ -166,6 +172,11 @@
+ 		// Normalize client version to semver format
+ 		normalizedVersion := normalizeVersion(device.ClientVersion)
+ 
++		for _, tag := range device.Tags {
++			ch <- prometheus.MustNewConstMetric(devicesTagDesc, prometheus.GaugeValue, 1,
++				device.ID, tag)
++		}
++
+ 		// Device info
+ 		ch <- prometheus.MustNewConstMetric(deviceesInfoDesc, prometheus.GaugeValue, 1,
+ 			device.ID, device.Name, device.Hostname, device.OS, normalizedVersion,
+--- a/collector/tailscale/devices_test.go
++++ b/collector/tailscale/devices_test.go
+@@ -33,6 +33,7 @@
+ 							Hostname:                  "device-one",
+ 							User:                      "user-456",
+ 							OS:                        "linux",
++							Tags:                      []string{"tag:unreliable", "tag:other"},
+ 							ClientVersion:             "1.32.0",
+ 							Authorized:                true,
+ 							IsExternal:                false,
+@@ -67,6 +68,10 @@
+ 				},
+ 			},
+ 			expectedMetrics: `
++# HELP tailscale_devices_tag Tag applied to a device
++# TYPE tailscale_devices_tag gauge
++tailscale_devices_tag{id="device-123",tag="tag:other"} 1
++tailscale_devices_tag{id="device-123",tag="tag:unreliable"} 1
+ # HELP tailscale_devices_info Device information
+ # TYPE tailscale_devices_info gauge
+ tailscale_devices_info{client_version="1.32.0",hostname="device-one",id="device-123",machine_key="mkey:abcd1234",name="Device One",node_key="nodekey:efgh5678",os="linux",tailscale_ip="100.64.0.1",tailscale_ipv6="fd7a:115c:a1e0:ab12:4843:cd96:6255:6a6a",user="user-456"} 1

@@ -7,16 +7,6 @@
 }:
 let
   cfg = config.profiles.${namespace}.tailscale;
-  offlineAllowedDevices = [
-    "google-pixel-8"
-    "harshs-macbook-pro"
-    "michi"
-    "rax-pixel-8"
-    "rex"
-  ];
-  offlineAllowed = "(${lib.concatStringsSep "|" offlineAllowedDevices})(\\.${
-    lib.escapeRegex lib.${namespace}.tailnetDomain
-  }\\.?)?";
   inherit (lib) mkEnableOption mkIf;
   inherit (lib.${namespace}) ports;
 in
@@ -72,7 +62,7 @@ in
                 rules = [
                   {
                     alert = "TailscaleDeviceOffline";
-                    expr = ''tailscale_devices_online{job="tailscaled_client_metrics",hostname!~${builtins.toJSON offlineAllowed},name!~${builtins.toJSON offlineAllowed}} == 0'';
+                    expr = ''tailscale_devices_online{job="tailscaled_client_metrics"} == 0 unless on (job, instance, id) tailscale_devices_tag{job="tailscaled_client_metrics",tag="tag:unreliable"}'';
                     for = "5m";
                     labels.severity = "page";
                     annotations = {
@@ -88,6 +78,10 @@ in
       ];
       exporters.tailscale = {
         enable = true;
+        # Upstream does not yet expose device tags in its metrics.
+        package = pkgs.prometheus-tailscale-exporter.overrideAttrs (old: {
+          patches = (old.patches or [ ]) ++ [ ./device-tags.patch ];
+        });
         user = "tailscale-exporter";
         group = "tailscale-exporter";
         port = ports.exporters.tailscale;
