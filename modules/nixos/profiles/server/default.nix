@@ -143,10 +143,12 @@ in
       extraGroups = [ "rex" ];
     };
 
-    # Enable passwordless sudo.
+    nix.settings.trusted-users = lib.mkForce [ "root" ];
+
+    security.sudo.wheelNeedsPassword = lib.mkForce true;
     security.sudo.extraRules = [
       {
-        groups = [ "wheel" ];
+        users = [ "msfjarvis" ];
         commands = [
           {
             command = "ALL";

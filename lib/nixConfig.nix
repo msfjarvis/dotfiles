@@ -42,7 +42,6 @@
       '';
       settings = lib.mkMerge [
         {
-          accept-flake-config = true;
           allowed-users = [ "msfjarvis" ];
           auto-optimise-store = true;
           builders-use-substitutes = true;
