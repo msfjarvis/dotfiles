@@ -49,8 +49,9 @@ assert builtins.any (
 assert kuma.url_file == config.sops.secrets.kuma-watchdog-url.path;
 assert config.sops.secrets.kuma-watchdog-url.key == "MATARA_PUSH_MONITOR_URL";
 assert config.sops.secrets.kuma-watchdog-url.format == "yaml";
-assert
-  builtins.baseNameOf (toString config.sops.secrets.kuma-watchdog-url.sopsFile) == "monitors.yaml";
+assert system.pkgs.lib.hasSuffix "/secrets/matara/monitors/secrets.yaml" (
+  toString config.sops.secrets.kuma-watchdog-url.sopsFile
+);
 assert config.sops.secrets.kuma-watchdog-url.group == "alertmanager-secrets";
 assert config.sops.secrets.kuma-watchdog-url.mode == "0440";
 assert builtins.elem "alertmanager-secrets"

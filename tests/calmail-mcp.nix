@@ -1,6 +1,10 @@
 { system }:
 let
   inherit (system) config pkgs;
+  disabled =
+    (system.extendModules {
+      modules = [ { services.jarvis.calmail-mcp.enable = pkgs.lib.mkForce false; } ];
+    }).config;
   enabled =
     (system.extendModules {
       modules = [
@@ -11,7 +15,9 @@ let
     }).config;
   service = enabled.systemd.services.calmail-mcp-tunnel;
 in
-assert !(config.systemd.services ? calmail-mcp-tunnel);
+assert config.services.jarvis.calmail-mcp.enable;
+assert !(disabled.systemd.services ? calmail-mcp-tunnel);
+assert !(disabled.sops.secrets ? calmail-mcp-tunnel);
 assert service.serviceConfig.EnvironmentFile == "/run/secrets/calmail-mcp-tunnel";
 assert enabled.sops.secrets.calmail-mcp-tunnel.key == "";
 assert enabled.sops.secrets.calmail-mcp-tunnel.restartUnits == [ "calmail-mcp-tunnel.service" ];
