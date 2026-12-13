@@ -7,14 +7,12 @@
 }:
 let
   cfg = config.profiles.${namespace}.tailscale;
-  offlineAllowedDevices = [
-    "google-pixel-8"
-    "harshs-macbook-pro"
-    "michi"
-    "rax-pixel-8"
-    "rex"
+  monitoredDevices = [
+    "matara"
+    "melody"
+    "wailord"
   ];
-  offlineAllowed = "(${lib.concatStringsSep "|" offlineAllowedDevices})(\\.${
+  monitoredDevicePattern = "(${lib.concatStringsSep "|" monitoredDevices})(\\.${
     lib.escapeRegex lib.${namespace}.tailnetDomain
   }\\.?)?";
   inherit (lib) mkEnableOption mkIf;
@@ -72,7 +70,7 @@ in
                 rules = [
                   {
                     alert = "TailscaleDeviceOffline";
-                    expr = ''tailscale_devices_online{job="tailscaled_client_metrics",hostname!~${builtins.toJSON offlineAllowed},name!~${builtins.toJSON offlineAllowed}} == 0'';
+                    expr = ''(tailscale_devices_online{job="tailscaled_client_metrics",hostname=~${builtins.toJSON monitoredDevicePattern}} or tailscale_devices_online{job="tailscaled_client_metrics",name=~${builtins.toJSON monitoredDevicePattern}}) == 0'';
                     for = "5m";
                     labels.severity = "page";
                     annotations = {
