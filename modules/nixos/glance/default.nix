@@ -202,18 +202,6 @@ in
 
     package = mkPackageOption pkgs.jarvis "glance" { };
 
-    user = mkOption {
-      type = types.str;
-      default = "glance";
-      description = "User account under which Glance runs.";
-    };
-
-    group = mkOption {
-      type = types.str;
-      default = "glance";
-      description = "Group account under which Glance runs.";
-    };
-
     checkConfig = mkOption {
       type = types.bool;
       default = true;
@@ -248,8 +236,9 @@ in
       ];
 
       serviceConfig = {
-        User = cfg.user;
-        Group = cfg.group;
+        DynamicUser = true;
+        StateDirectory = "glance";
+        WorkingDirectory = "/var/lib/glance";
         Restart = "on-failure";
         RestartSec = "30s";
         Type = "simple";
@@ -257,21 +246,6 @@ in
       script = ''
         ${lib.getExe cfg.package} -config ${configFile}
       '';
-    };
-
-    users.users = mkIf (cfg.user == "glance") {
-      glance = {
-        inherit (cfg) group;
-        createHome = false;
-        description = "glance daemon user";
-        isSystemUser = true;
-      };
-    };
-
-    users.groups = mkIf (cfg.group == "glance") {
-      glance = {
-        gid = null;
-      };
     };
   };
 }

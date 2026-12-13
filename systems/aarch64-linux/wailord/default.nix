@@ -113,8 +113,6 @@ in
 
     glance = {
       enable = true;
-      user = "msfjarvis";
-      group = "users";
       settings =
         (import ./glance.nix {
           inherit tailnetDomain;
