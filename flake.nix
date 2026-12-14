@@ -132,6 +132,7 @@
 
     imap-watcher.url = "git+https://git.msfjarvis.dev/msfjarvis/imap-watcher";
     imap-watcher.inputs.nixpkgs.follows = "nixpkgs";
+    imap-watcher.inputs.systems.follows = "systems";
 
     home-manager.url = "github:nix-community/home-manager/master";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
