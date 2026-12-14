@@ -379,6 +379,26 @@
         "type": "github"
       }
     },
+    "imap-watcher": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797184139,
+        "narHash": "sha256-BmjA3k1do47ul53a4M1HSQ0G8ceQUodcdgUu3Xg5vgU=",
+        "ref": "refs/heads/main",
+        "rev": "151ace5ac6198ddb9e286b2963183d1c91f3b75c",
+        "revCount": 12,
+        "type": "git",
+        "url": "https://git.msfjarvis.dev/msfjarvis/imap-watcher"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://git.msfjarvis.dev/msfjarvis/imap-watcher"
+      }
+    },
     "lib-aggregate": {
       "inputs": {
         "flake-utils": [
@@ -568,6 +588,7 @@
         "flake-utils": "flake-utils",
         "golink": "golink",
         "home-manager": "home-manager",
+        "imap-watcher": "imap-watcher",
         "lib-aggregate": "lib-aggregate",
         "llm-agents": "llm-agents",
         "micro-theme": "micro-theme",

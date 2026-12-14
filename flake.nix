@@ -40,6 +40,7 @@
         srvos.nixosModules.server
       ];
       systems.hosts.melody.modules = with inputs; [
+        imap-watcher.nixosModules.default
         nix-index-database.nixosModules.default
         srvos.nixosModules.common
         srvos.nixosModules.mixins-systemd-boot
@@ -128,6 +129,9 @@
     golink.url = "github:tailscale/golink";
     golink.inputs.nixpkgs.follows = "nixpkgs";
     golink.inputs.systems.follows = "systems";
+
+    imap-watcher.url = "git+https://git.msfjarvis.dev/msfjarvis/imap-watcher";
+    imap-watcher.inputs.nixpkgs.follows = "nixpkgs";
 
     home-manager.url = "github:nix-community/home-manager/master";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";

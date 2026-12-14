@@ -57,6 +57,19 @@ in
     format = "dotenv";
   };
 
+  sops.secrets.imap-watcher = {
+    sopsFile = lib.snowfall.fs.get-file "secrets/melody/imap-watcher/secrets.yaml";
+    mode = "0400";
+    restartUnits = [ "imap-watcher.service" ];
+  };
+
+  services.imap-watcher = {
+    enable = true;
+    folder = "Transactions";
+    mode = "dry-run";
+    secretsFile = config.sops.secrets.imap-watcher.path;
+  };
+
   services.${namespace} = {
     atticd = {
       enable = true;
