@@ -182,6 +182,7 @@ in
       enable = true;
       inherit (cfg) port;
       extraFlags = [ "--web.enable-admin-api" ];
+      webExternalUrl = "https://${cfg.host}.${tailnetDomain}/";
       ruleFiles = [
         (pkgs.writeText "watchdog-rules.json" (
           builtins.toJSON {
