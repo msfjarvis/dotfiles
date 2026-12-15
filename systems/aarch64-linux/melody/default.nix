@@ -66,7 +66,8 @@ in
   services.imap-watcher = {
     enable = true;
     folder = "Transactions";
-    mode = "dry-run";
+    mode = "production";
+    actualUrl = "https://money.msfjarvis.dev";
     secretsFile = config.sops.secrets.imap-watcher.path;
   };
 
