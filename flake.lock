@@ -389,11 +389,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797314298,
-        "narHash": "sha256-q94TJLTNzNB+8qZJNH3B+AvQKkcTqjNr4DN73wopiVI=",
+        "lastModified": 1797315111,
+        "narHash": "sha256-dCZ58rwtAGuKB3siZqQVXpAuPMGbKj1K82sWMnehFWU=",
         "ref": "refs/heads/main",
-        "rev": "93982d9a256ddfa49a35aa1f96d466c9d3727ce4",
-        "revCount": 21,
+        "rev": "dfb65db14ef08acc2d840256d4ffbb9688a25741",
+        "revCount": 22,
         "type": "git",
         "url": "https://git.msfjarvis.dev/msfjarvis/imap-watcher"
       },
