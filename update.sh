@@ -10,7 +10,8 @@ declare -a ALL_PACKAGES=(
   cyberdrop-dl
   gallery-dl-unstable
   gdrive
-  glance
+  # Developer has some obsession with _requiring_ latest Go every time he touches the repo
+  # glance
   gphotos-cdp
   katbin
   karakeep-mcp
