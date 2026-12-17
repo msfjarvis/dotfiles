@@ -36,9 +36,37 @@ jobs:
         uses: Mic92/hestia@dfed9ced335d28978ba74e513939a10db1f71025 # v3.1.0
         with:
           version: v3.0.0
+      - name: Prune superseded manifest versions
+        if: ${{ !inputs.dry-run }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Hestia GC decodes every surviving manifest version before planning
+          # and aborts if any version exceeds its 256 MiB decompression bound
+          # (https://github.com/Mic92/hestia/issues/192). Reading those
+          # versions also refreshes their cache LRU clock, so an oversized
+          # version never ages out and blocks GC forever. Delete superseded
+          # versions first, keeping the newest and anything younger than one
+          # hour, matching Hestia's own cleanup rule.
+          entries=$(gh api --paginate \
+            "repos/${GITHUB_REPOSITORY}/actions/caches?key=m3%23&per_page=100" \
+            --jq '.actions_caches[] | select(.ref == "refs/heads/main" and (.key | test("^m3#[0-9]+$"))) | [.id, (.key | split("#")[1]), .created_at] | @tsv')
+          if [[ -z "$entries" ]]; then
+            echo "No manifest versions found"
+            exit 0
+          fi
+          newest=$(awk '{ if ($2 + 0 > max) max = $2 + 0 } END { print max }' <<< "$entries")
+          cutoff=$(($(date +%s) - 3600))
+          while IFS=$'\t' read -r id index created; do
+            created_ts=$(date -d "$created" +%s)
+            if ((index < newest && created_ts < cutoff)); then
+              gh api -X DELETE "repos/${GITHUB_REPOSITORY}/actions/caches/$id"
+            fi
+          done <<< "$entries"
       - name: Garbage collect cache
         shell: bash
         run: |
-          "$HESTIA_BIN" gc ${{ inputs.dry-run && '--dry-run' || '' }}
+          "$HESTIA_BIN" gc --push-ttl 3 ${{ inputs.dry-run && '--dry-run' || '' }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
