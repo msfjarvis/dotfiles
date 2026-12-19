@@ -4,14 +4,14 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "calmail-mcp";
-  version = "0-unstable-2026-12-16";
+  version = "0-unstable-2026-12-19";
 
   src = fetchFromForgejo {
     domain = "git.msfjarvis.dev";
     owner = "msfjarvis";
     repo = "acceptable-vibes";
-    rev = "d7d5f931507683311eed4b8e818ede0d7820618c";
-    hash = "sha256-W2CXtU5r78WSUiYLxTTejh3HNt6sBlUGsJmgJxZpIRE=";
+    rev = "ff1a7e9ec1bc8e3775bd08f537558c01bfdc2146";
+    hash = "sha256-H2C00JLWVsinyxFoWhY03VM86CdvOQnoCfOujoZBChs=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/calmail-mcp";
