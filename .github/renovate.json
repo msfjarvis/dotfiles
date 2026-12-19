@@ -13,7 +13,7 @@
         "/^systems\/.*\\.nix$/"
       ],
       "matchStrings": [
-        "image\\s*=\\s*\"(?<depName>[^:\"@]+(?:/[^:\"@]+)*):(?<currentValue>[^\"@]+)(?:@(?<currentDigest>sha256:[a-f0-9]+))?\";"
+        "(?:image|default)\\s*=\\s*\"(?<depName>[^:\"@]+(?:/[^:\"@]+)*):(?<currentValue>[^\"@]+)(?:@(?<currentDigest>sha256:[a-f0-9]+))?\";"
       ],
       "datasourceTemplate": "docker",
       "versioningTemplate": "docker"
