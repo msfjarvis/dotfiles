@@ -16,6 +16,7 @@
   nix =
     lib.${namespace}.mkNixConfig {
       inherit lib;
+      hostName = config.networking.hostName;
     }
     // {
       package = pkgs.nix;

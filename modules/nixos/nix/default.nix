@@ -29,6 +29,7 @@
     nix =
       lib.${namespace}.mkNixConfig {
         inherit lib;
+        hostName = config.networking.hostName;
       }
       // {
         # TODO: Build failure (https://github.com/NixOS/nixpkgs/pull/575023)

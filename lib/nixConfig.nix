@@ -2,38 +2,25 @@
   mkNixConfig =
     {
       lib,
+      hostName,
     }:
     {
       generateNixPathFromInputs = true;
       generateRegistryFromInputs = true;
       linkInputs = true;
 
-      buildMachines = [
-        {
-          hostName = "melody";
-          system = "aarch64-linux";
-          protocol = "ssh-ng";
-          maxJobs = 2;
-          speedFactor = 2;
-          supportedFeatures = [
-            "big-parallel"
-            "kvm"
-          ];
-          mandatoryFeatures = [ ];
-        }
-        # {
-        #   hostName = "matara";
-        #   system = "x86_64-linux";
-        #   protocol = "ssh-ng";
-        #   maxJobs = 4;
-        #   speedFactor = 2;
-        #   supportedFeatures = [
-        #     "big-parallel"
-        #     "kvm"
-        #   ];
-        #   mandatoryFeatures = [ ];
-        # }
-      ];
+      buildMachines = lib.optional (hostName != "melody") {
+        hostName = "melody";
+        system = "aarch64-linux";
+        protocol = "ssh-ng";
+        maxJobs = 2;
+        speedFactor = 2;
+        supportedFeatures = [
+          "big-parallel"
+          "kvm"
+        ];
+        mandatoryFeatures = [ ];
+      };
       distributedBuilds = true;
 
       extraOptions = ''
