@@ -162,7 +162,6 @@ in
       obsidian
       pkgs.${namespace}.patreon-dl
       pkgs.${namespace}.pidcat
-      pnpm
       telegram-desktop
       thunderbird-latest
       unrar

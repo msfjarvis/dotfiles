@@ -39,7 +39,6 @@
     openssl
     opentofu
     pkgs.${namespace}.pidcat
-    pnpm
     yaml-language-server
   ];
   # keep-sorted block end

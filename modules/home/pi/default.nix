@@ -21,6 +21,7 @@ in
     home.packages = with pkgs; [
       nodejs_latest
       pkgs.llm-agents.plannotator
+      pnpm
       pkgs.llm-agents.rtk
       pkgs.llm-agents.skills
       pkgs.${namespace}.markfmt
