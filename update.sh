@@ -17,8 +17,7 @@ declare -a ALL_PACKAGES=(
   karakeep-mcp
   linkleaner
   openai-tunnel-client
-  # No idea why this doesn't like the update script
-  # markfmt
+  markfmt
   patreon-dl
   phanpy
   # Doesn't need updates

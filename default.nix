@@ -97,6 +97,7 @@ in
   gphotos-cdp = callPackage ./packages/gphotos-cdp { };
   katbin = callPackage ./packages/katbin { };
   linkleaner = callPackage ./packages/linkleaner { };
+  markfmt = callPackage ./packages/markfmt { };
   patreon-dl = callPackage ./packages/patreon-dl { };
   phanpy = callPackage ./packages/phanpy { };
   pidcat = callPackage ./packages/pidcat { };
