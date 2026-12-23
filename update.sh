@@ -8,6 +8,7 @@ declare -a ALL_PACKAGES=(
   calmail-mcp
   clipboard-substitutor
   cyberdrop-dl
+  forge
   gallery-dl-unstable
   gdrive
   # Developer has some obsession with _requiring_ latest Go every time he touches the repo
