@@ -99,6 +99,19 @@ in
 
     systemd.enableStrictShellChecks = true;
 
+    # Keep guest kernels independent of host hardening and their hypervisor's needs.
+    boot.kernel.sysctl = lib.mkIf (!cfg.microVM) {
+      "kernel.dmesg_restrict" = 1;
+      "kernel.kptr_restrict" = 2;
+      "kernel.perf_event_paranoid" = 3;
+      "kernel.unprivileged_bpf_disabled" = 1;
+      "net.core.bpf_jit_harden" = 2;
+      "net.ipv4.conf.all.accept_redirects" = 0;
+      "net.ipv4.conf.all.send_redirects" = 0;
+      "net.ipv4.tcp_syncookies" = 1;
+      "vm.unprivileged_userfaultfd" = 0;
+    };
+
     console = {
       font = "Lat2-Terminus16";
       keyMap = lib.mkForce "us";
