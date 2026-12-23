@@ -145,20 +145,7 @@ in
 
     nix.settings.trusted-users = lib.mkForce [ "root" ];
 
-    # Allow the explicit user rule while keeping passwordless sudo limited to this account.
-    security.sudo.execWheelOnly = lib.mkForce false;
     security.sudo.wheelNeedsPassword = lib.mkForce true;
-    security.sudo.extraRules = [
-      {
-        users = [ "msfjarvis" ];
-        commands = [
-          {
-            command = "ALL";
-            options = [ "NOPASSWD" ];
-          }
-        ];
-      }
-    ];
 
     # Must be enabled due to https://github.com/tailscale/tailscale/issues/4254.
     services.resolved.enable = true;

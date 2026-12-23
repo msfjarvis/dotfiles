@@ -47,10 +47,7 @@
           log-lines = 20;
           max-jobs = "auto";
           sandbox = true;
-          trusted-users = [
-            "root"
-            "msfjarvis"
-          ];
+          trusted-users = [ "root" ];
           warn-dirty = false;
         }
       ];

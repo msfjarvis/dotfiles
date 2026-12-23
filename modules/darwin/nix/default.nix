@@ -28,7 +28,7 @@
         options = "--delete-older-than 3d";
       };
       settings = {
-        trusted-users = [ "msfjarvis" ];
+        trusted-users = [ "root" ];
         sandbox = false;
       };
     };

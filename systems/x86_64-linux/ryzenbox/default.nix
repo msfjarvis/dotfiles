@@ -23,6 +23,9 @@ in
   # We use a deterministically generate SOPS key instead of re-keying based on the system SSH key
   sops.age.keyFile = "/var/lib/sops-nix/keys.txt";
 
+  # Override srvos's wheel-wide Nix daemon trust.
+  nix.settings.trusted-users = lib.mkForce [ "root" ];
+
   topology.self.name = "Desktop";
 
   profiles.${namespace} = {
