@@ -8,17 +8,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "markfmt";
-  version = "1.0.0";
+  version = "1.1.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "tnorbye";
     repo = "markfmt";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-yV/oHSaRJFlxHd8GLF0gnAlU/n0AWs44Pb3rZ/vIVDg=";
+    hash = "sha256-hDwli228XJkkSRHchSYu8gk/72g75oPkAxWxqYbueB4=";
   };
 
-  cargoHash = "sha256-7Un55zhN6qrRNqDo5gJpdmEZxyXH1TI4taHY7p7o9VE=";
+  cargoHash = "sha256-B3GKk3/BmX7JFDKbtHJ55npbqRFGh8Vrjq8IOgCDzis=";
 
   nativeCheckInputs = [ gitMinimal ];
 
