@@ -85,10 +85,6 @@ in
       domain = "books.msfjarvis.dev";
     };
 
-    calibre-web = {
-      enable = false;
-    };
-
     calmail-mcp = {
       enable = true;
     };
