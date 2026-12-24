@@ -18,6 +18,7 @@
     pkgs.${namespace}.adbear
     pkgs.${namespace}.adx
     age
+    age-plugin-se
     age-plugin-yubikey
     bun
     coreutils
