@@ -25,6 +25,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   checkFlags = [
     # Relies on the network
     "--skip=install_script_verifies_checksum_and_installs_binary"
+    # Pokes at stdin/stdout
+    "--skip=stdin_git_ranges_follow_renames_and_wrapper_excludes"
   ];
 
   passthru.updateScript = nix-update-script { };
