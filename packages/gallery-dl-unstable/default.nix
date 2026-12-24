@@ -6,15 +6,15 @@
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "gallery-dl-unstable";
-  version = "1.32.23-unstable-2026-12-22";
+  version = "1.32.23-unstable-2026-12-23";
   pyproject = true;
 
   src = fetchFromForgejo {
     domain = "git.msfjarvis.dev";
     owner = "msfjarvis";
     repo = "gallery-dl";
-    rev = "f99f1cca7ed9bcdab3c0409c44d395c0884e37d6";
-    hash = "sha256-uiFnxhgsq0MBo99EWhI+DDRaMpm5EPtTp7bU8/tIIUk=";
+    rev = "f8984a88f990761603957f5f758707cf5d64b3ec";
+    hash = "sha256-dXzaxs8N/5aalrGf4ebVwbXAioJ3txGTN3fBSMmld7Q=";
   };
 
   build-system = [
