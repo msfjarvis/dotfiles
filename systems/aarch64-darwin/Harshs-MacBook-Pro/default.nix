@@ -61,6 +61,7 @@
       "scrcpy"
       "sdkman/tap/sdkman-cli"
       "spicetify-cli"
+      "static-var/tap/build-brief"
       "uv"
       # keep-sorted end
     ];
@@ -85,6 +86,7 @@
       # keep-sorted start
       "deezer/repo"
       "sdkman/tap"
+      "static-var/tap"
       # keep-sorted end
     ];
   };
