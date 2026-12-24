@@ -13,8 +13,8 @@ buildGoModule (finalAttrs: {
   src = fetchFromGitHub {
     owner = "git-pkgs";
     repo = "forge";
-    rev = "3d64160814ddb08a0d370ee7179ce03f7b70e929";
-    hash = "sha256-vTnZ7UoIBD6obKN5CqOvwgT/qmPtta/d+UoDAszPbiM=";
+    rev = "ec682b11027120396673b00c600bb9e82359e45a";
+    hash = "sha256-lSOArXgxYoPMjsq/tfpbexdwhEg7mU+xHFEd2XFy8RI=";
   };
 
   vendorHash = "sha256-Oel6CSR+X5rtgv1+BbtO5P3eIKTQ0/YQcnVjufxUzVI=";
