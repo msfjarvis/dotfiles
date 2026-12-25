@@ -13,15 +13,21 @@ let
     mkOption
     types
     ;
-  inherit (lib.${namespace}) mkTailscaleVHost ports tailnetDomain;
-  sopsFile = lib.snowfall.fs.get-file "secrets/${config.networking.hostName}/niks3/secrets.yaml";
-  mkSecret = key: {
-    inherit sopsFile key;
-    format = "yaml";
-    owner = config.services.niks3.user;
-    group = config.services.niks3.group;
-    restartUnits = [ "niks3.service" ];
-  };
+  inherit (lib.${namespace})
+    mkSecret
+    mkTailscaleVHost
+    ports
+    tailnetDomain
+    ;
+  mkNiks3Secret =
+    key:
+    mkSecret {
+      file = "secrets/${config.networking.hostName}/niks3/secrets.yaml";
+      inherit key;
+      owner = config.services.niks3.user;
+      group = config.services.niks3.group;
+      restartUnits = [ "niks3.service" ];
+    };
 in
 {
   options.services.${namespace}.niks3 = {
@@ -43,10 +49,10 @@ in
       ));
 
     sops.secrets = {
-      niks3-api-token = mkSecret "api-token";
-      niks3-s3-access-key = mkSecret "s3-access-key";
-      niks3-s3-secret-key = mkSecret "s3-secret-key";
-      niks3-sign-key = mkSecret "sign-key";
+      niks3-api-token = mkNiks3Secret "api-token";
+      niks3-s3-access-key = mkNiks3Secret "s3-access-key";
+      niks3-s3-secret-key = mkNiks3Secret "s3-secret-key";
+      niks3-sign-key = mkNiks3Secret "sign-key";
     };
 
     services.niks3 = {

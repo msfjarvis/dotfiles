@@ -17,9 +17,8 @@ in
     enable = mkEnableOption "Automatically updating MaxMind GeoIP database";
   };
   config = mkIf cfg.enable {
-    sops.secrets.geoipupdate-license = {
-      sopsFile = lib.snowfall.fs.get-file "secrets/${config.networking.hostName}/maxmind-geoip/secrets.txt";
-      format = "binary";
+    sops.secrets.geoipupdate-license = lib.${namespace}.mkSecret {
+      file = "secrets/${config.networking.hostName}/maxmind-geoip/secrets.txt";
     };
     services = {
       geoipupdate = {

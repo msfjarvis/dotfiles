@@ -6,7 +6,7 @@
   ...
 }:
 let
-  inherit (lib.${namespace}) tailnetDomain;
+  inherit (lib.${namespace}) mkSecret tailnetDomain;
 in
 {
   imports = [
@@ -52,13 +52,12 @@ in
     megatools
   ];
 
-  sops.secrets.bookorbit = {
-    sopsFile = lib.snowfall.fs.get-file "secrets/melody/bookorbit/secrets.env";
-    format = "dotenv";
+  sops.secrets.bookorbit = mkSecret {
+    file = "secrets/melody/bookorbit/secrets.env";
   };
 
-  sops.secrets.imap-watcher = {
-    sopsFile = lib.snowfall.fs.get-file "secrets/melody/imap-watcher/secrets.yaml";
+  sops.secrets.imap-watcher = mkSecret {
+    file = "secrets/melody/imap-watcher/secrets.yaml";
     mode = "0400";
     restartUnits = [ "imap-watcher.service" ];
   };

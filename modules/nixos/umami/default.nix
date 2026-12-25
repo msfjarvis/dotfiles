@@ -34,8 +34,8 @@ in
       };
     };
 
-    sops.secrets.umami-app-secret = {
-      sopsFile = lib.snowfall.fs.get-file "secrets/${config.networking.hostName}/umami/secrets.yaml";
+    sops.secrets.umami-app-secret = lib.${namespace}.mkSecret {
+      file = "secrets/${config.networking.hostName}/umami/secrets.yaml";
     };
 
     services.umami = {

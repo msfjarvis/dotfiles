@@ -32,9 +32,8 @@ in
           reverse_proxy ${config.services.atticd.settings.listen}
         ''
       ));
-    sops.secrets.atticd = {
-      sopsFile = lib.snowfall.fs.get-file "secrets/${config.networking.hostName}/atticd/secrets.env";
-      format = "dotenv";
+    sops.secrets.atticd = lib.${namespace}.mkSecret {
+      file = "secrets/${config.networking.hostName}/atticd/secrets.env";
     };
     services.postgresql = {
       enable = true;

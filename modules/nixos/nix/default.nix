@@ -20,9 +20,8 @@
       flake = "/home/msfjarvis/git-repos/dotfiles";
     };
 
-    sops.secrets.nix-netrc-file = {
-      sopsFile = lib.snowfall.fs.get-file "secrets/${config.networking.hostName}/nix-cache/secrets.yaml";
-      format = "yaml";
+    sops.secrets.nix-netrc-file = lib.${namespace}.mkSecret {
+      file = "secrets/${config.networking.hostName}/nix-cache/secrets.yaml";
       key = "netrc-file";
     };
 

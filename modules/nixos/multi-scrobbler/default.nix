@@ -43,9 +43,8 @@ in
   };
 
   config = mkIf cfg.enable {
-    sops.secrets.multi-scrobbler-env = {
-      sopsFile = lib.snowfall.fs.get-file "secrets/${config.networking.hostName}/multi-scrobbler/secrets.env";
-      format = "dotenv";
+    sops.secrets.multi-scrobbler-env = lib.${namespace}.mkSecret {
+      file = "secrets/${config.networking.hostName}/multi-scrobbler/secrets.env";
       key = "";
       restartUnits = [ "multi-scrobbler.service" ];
     };

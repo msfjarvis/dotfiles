@@ -7,7 +7,12 @@
   ...
 }:
 let
-  inherit (lib.${namespace}) mkTailscaleVHost ports tailnetDomain;
+  inherit (lib.${namespace})
+    mkSecret
+    mkTailscaleVHost
+    ports
+    tailnetDomain
+    ;
 in
 {
   imports = [
@@ -60,11 +65,11 @@ in
     "stash"
   ];
 
-  sops.secrets.wireless-secrets = {
-    sopsFile = lib.snowfall.fs.get-file "secrets/matara/wireless/secrets.yaml";
+  sops.secrets.wireless-secrets = mkSecret {
+    file = "secrets/matara/wireless/secrets.yaml";
   };
-  sops.secrets.qui-session-secret = {
-    sopsFile = lib.snowfall.fs.get-file "secrets/matara/qui-session-secret/secrets.yaml";
+  sops.secrets.qui-session-secret = mkSecret {
+    file = "secrets/matara/qui-session-secret/secrets.yaml";
   };
   networking.hostName = "matara";
   networking = {

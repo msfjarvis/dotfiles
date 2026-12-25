@@ -67,8 +67,8 @@ in
       };
     };
 
-    sops.secrets.hatsu-access-token = {
-      sopsFile = lib.snowfall.fs.get-file "secrets/hatsu.yaml";
+    sops.secrets.hatsu-access-token = lib.${namespace}.mkSecret {
+      file = "secrets/hatsu.yaml";
     };
 
     systemd.services.hatsu = {

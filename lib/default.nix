@@ -15,4 +15,5 @@ in
   inherit (ports) ports;
   inherit (microvms) microvms;
   inherit (import ./overrides.nix) expireOverride;
+  inherit (import ./secrets.nix) mkSecret;
 }

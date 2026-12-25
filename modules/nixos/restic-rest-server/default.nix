@@ -42,8 +42,8 @@ in
       listenAddress = "127.0.0.1:${toString ports.restic-rest-server}";
     };
 
-    sops.secrets.restic_repo_password = {
-      sopsFile = lib.snowfall.fs.get-file "secrets/${config.networking.hostName}/restic-password/secrets.yaml";
+    sops.secrets.restic_repo_password = lib.${namespace}.mkSecret {
+      file = "secrets/${config.networking.hostName}/restic-password/secrets.yaml";
       owner = "prometheus";
       group = "prometheus";
     };

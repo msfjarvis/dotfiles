@@ -63,11 +63,10 @@ in
       ensureDatabases = [ "vaultwarden" ];
     };
 
-    sops.secrets.vaultwarden = {
-      sopsFile = lib.snowfall.fs.get-file "secrets/${config.networking.hostName}/vaultwarden/secrets.env";
+    sops.secrets.vaultwarden = lib.${namespace}.mkSecret {
+      file = "secrets/${config.networking.hostName}/vaultwarden/secrets.env";
       owner = "vaultwarden";
       group = "vaultwarden";
-      format = "dotenv";
     };
 
     services.vaultwarden = {

@@ -163,8 +163,8 @@ in
     # Must be enabled due to https://github.com/tailscale/tailscale/issues/4254.
     services.resolved.enable = true;
 
-    sops.secrets.server-oauth-secret = {
-      sopsFile = lib.snowfall.fs.get-file "secrets/${config.networking.hostName}/tailscale/secrets.yaml";
+    sops.secrets.server-oauth-secret = lib.${namespace}.mkSecret {
+      file = "secrets/${config.networking.hostName}/tailscale/secrets.yaml";
       owner = "msfjarvis";
     };
     services.tailscale = {

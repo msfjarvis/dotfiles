@@ -46,11 +46,10 @@ in
       ];
       ensureDatabases = [ "pocket-id" ];
     };
-    sops.secrets.pocket-id = {
-      sopsFile = lib.snowfall.fs.get-file "secrets/${config.networking.hostName}/pocket-id/secrets.env";
+    sops.secrets.pocket-id = lib.${namespace}.mkSecret {
+      file = "secrets/${config.networking.hostName}/pocket-id/secrets.env";
       owner = config.services.pocket-id.user;
       inherit (config.services.pocket-id) group;
-      format = "dotenv";
     };
     services.pocket-id = {
       enable = true;

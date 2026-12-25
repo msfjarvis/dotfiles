@@ -21,18 +21,18 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    sops.secrets.karakeep = {
-      sopsFile = lib.snowfall.fs.get-file "secrets/${config.networking.hostName}/karakeep/secrets.env";
+    sops.secrets.karakeep = lib.${namespace}.mkSecret {
+      file = "secrets/${config.networking.hostName}/karakeep/secrets.env";
       owner = "karakeep";
       group = "karakeep";
-      format = "dotenv";
     };
 
-    sops.secrets.karakeep-mcp-tunnel = lib.mkIf cfg.mcpTunnel.enable {
-      sopsFile = lib.snowfall.fs.get-file "secrets/${config.networking.hostName}/karakeep-mcp-tunnel/secrets.env";
-      format = "dotenv";
-      restartUnits = [ "karakeep-mcp-tunnel.service" ];
-    };
+    sops.secrets.karakeep-mcp-tunnel = lib.mkIf cfg.mcpTunnel.enable (
+      lib.${namespace}.mkSecret {
+        file = "secrets/${config.networking.hostName}/karakeep-mcp-tunnel/secrets.env";
+        restartUnits = [ "karakeep-mcp-tunnel.service" ];
+      }
+    );
 
     services.karakeep = {
       enable = true;

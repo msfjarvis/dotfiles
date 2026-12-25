@@ -107,8 +107,8 @@ in
       "net.mptcp.enabled" = 0;
     };
 
-    sops.secrets.services-oauth-secret-env = {
-      sopsFile = lib.snowfall.fs.get-file "secrets/${config.networking.hostName}/tailscale/secrets.yaml";
+    sops.secrets.services-oauth-secret-env = lib.${namespace}.mkSecret {
+      file = "secrets/${config.networking.hostName}/tailscale/secrets.yaml";
       owner = config.services.caddy.user;
       restartUnits = [ "caddy.service" ];
     };

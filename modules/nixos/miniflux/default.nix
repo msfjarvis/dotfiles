@@ -51,10 +51,9 @@ in
       };
     };
 
-    sops.secrets.feed-auth = {
+    sops.secrets.feed-auth = lib.${namespace}.mkSecret {
+      file = "secrets/${config.networking.hostName}/feed-auth/secrets.env";
       owner = config.users.users.miniflux.name;
-      sopsFile = lib.snowfall.fs.get-file "secrets/${config.networking.hostName}/feed-auth/secrets.env";
-      format = "dotenv";
       restartUnits = [ "miniflux.service" ];
     };
 

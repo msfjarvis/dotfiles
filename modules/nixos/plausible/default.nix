@@ -35,11 +35,11 @@ in
       };
     };
 
-    sops.secrets.plausible-secret = {
-      sopsFile = lib.snowfall.fs.get-file "secrets/stowed/plausible.yaml";
+    sops.secrets.plausible-secret = lib.${namespace}.mkSecret {
+      file = "secrets/stowed/plausible.yaml";
     };
-    sops.secrets.plausible-smtp-pass = {
-      sopsFile = lib.snowfall.fs.get-file "secrets/stowed/plausible.yaml";
+    sops.secrets.plausible-smtp-pass = lib.${namespace}.mkSecret {
+      file = "secrets/stowed/plausible.yaml";
     };
     services.plausible = {
       enable = true;
