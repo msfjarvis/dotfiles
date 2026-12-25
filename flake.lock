@@ -489,6 +489,26 @@
         "type": "github"
       }
     },
+    "niks3": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798092638,
+        "narHash": "sha256-VE1gDncZUZJyTY2YmUQYBDFBAYikU2/KEyjFfcIBxLc=",
+        "owner": "Mic92",
+        "repo": "niks3",
+        "rev": "bc3599f7a4363004c2e3c42a8f0c4bee9d8c132d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Mic92",
+        "repo": "niks3",
+        "type": "github"
+      }
+    },
     "nix-flatpak": {
       "locked": {
         "lastModified": 1791644268,
@@ -596,6 +616,7 @@
         "llm-agents": "llm-agents",
         "micro-theme": "micro-theme",
         "microvm": "microvm",
+        "niks3": "niks3",
         "nix-flatpak": "nix-flatpak",
         "nix-index-database": "nix-index-database",
         "nix-topology": "nix-topology",

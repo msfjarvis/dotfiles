@@ -46,6 +46,7 @@
     pl-mail = 9034;
     karakeep = 9035;
     multi-scrobbler = 9036;
+    niks3 = 9037;
     exporters = {
       node = 9100;
       systemd = 9101;

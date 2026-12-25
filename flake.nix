@@ -24,6 +24,7 @@
         copyparty.nixosModules.default
         disko.nixosModules.disko
         golink.nixosModules.default
+        niks3.nixosModules.default
         nix-flatpak.nixosModules.nix-flatpak
         nix-topology.nixosModules.default
         rex.nixosModules.default
@@ -151,6 +152,9 @@
 
     microvm.url = "github:microvm-nix/microvm.nix";
     microvm.inputs.nixpkgs.follows = "nixpkgs";
+
+    niks3.url = "github:Mic92/niks3";
+    niks3.inputs.nixpkgs.follows = "nixpkgs";
 
     # niri.url = "github:sodiboo/niri-flake";
     # niri.inputs.nixpkgs.follows = "nixpkgs";
