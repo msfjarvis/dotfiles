@@ -48,7 +48,7 @@ in
     };
     image = mkOption {
       type = types.str;
-      default = "ghcr.io/karatektus/pl_mail:0.5.1";
+      default = "ghcr.io/karatektus/pl_mail:0.6.0";
       description = "Upstream plMail image.";
     };
   };
