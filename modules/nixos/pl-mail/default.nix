@@ -13,7 +13,7 @@ let
     mkOption
     types
     ;
-  inherit (lib.${namespace}) mkTailscaleVHost ports tailnetDomain;
+  inherit (lib.${namespace}) mkReactionLogFormat ports;
   backend = config.virtualisation.oci-containers.backend;
   # NixOS allocates system IDs at activation, after the OCI command is built.
   # Insert the allocated IDs when the container is started instead.
@@ -33,8 +33,8 @@ in
     enable = mkEnableOption "plMail webmail";
     domain = mkOption {
       type = types.str;
-      default = "pl-mail";
-      description = "Tailscale hostname for plMail.";
+      description = "Fully-qualified public hostname for plMail's HTTPS Caddy virtual host.";
+      example = "mail.example.com";
     };
     port = mkOption {
       type = types.port;
@@ -111,7 +111,7 @@ in
         APP_STORAGE_DIR = "/app/var/data";
         APP_SECRETS_DIR = "/app/var/data/secrets";
         APP_SECRETS_FILE = "/app/var/data/secrets/generated.env";
-        APP_PUBLIC_URL = "https://${cfg.domain}.${tailnetDomain}";
+        APP_PUBLIC_URL = "https://${cfg.domain}";
         SERVER_NAME = ":8080";
         # The placeholder prevents the entrypoint replacing this URL. PostgreSQL
         # authenticates the container's host UID via peer credentials instead.
@@ -123,9 +123,12 @@ in
         "--health-cmd=curl -f http://localhost:8080/healthz || exit 1"
       ];
     };
-    services.caddy.virtualHosts = mkTailscaleVHost cfg.domain ''
-      import blackholeCrawlers
-      reverse_proxy 127.0.0.1:${toString cfg.port}
-    '';
+    services.caddy.virtualHosts."https://${cfg.domain}" = {
+      logFormat = mkReactionLogFormat cfg.domain;
+      extraConfig = ''
+        import blackholeCrawlers
+        reverse_proxy 127.0.0.1:${toString cfg.port}
+      '';
+    };
   };
 }

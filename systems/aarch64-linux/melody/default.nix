@@ -117,7 +117,7 @@ in
 
     pl-mail = {
       enable = true;
-      domain = "mail";
+      domain = "mail.msfjarvis.dev";
     };
 
     postgres = {
