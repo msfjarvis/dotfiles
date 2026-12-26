@@ -81,17 +81,23 @@ assert
     "1.1.1.1"
     "8.8.8.8"
   ];
-assert has ''iifname \{ "vmbr-a3" \} ct state established,related accept'' hostRule;
-assert has ''iifname \{ "vmbr-a3" \} udp sport 68 udp dport 67 accept'' hostRule;
-assert has ''iifname \{ "vmbr-a3" \} drop'' hostRule;
-assert has ''iifname \{ .* \} oifname \{ .* \} drop'' hostRule;
-assert has ''iifname \{ "vmbr-a3" \} meta nfproto ipv6 drop'' hostRule;
-assert has ''iifname \{ "vmbr-a3" \} ip daddr.*10.0.0.0/8.*192.168.0.0/16.*drop'' hostRule;
 assert
-  !(has ''iifname \{ "vmbr-a3" \} drop'' unrestrictedHost.networking.nftables.tables.microvm-isolation.content);
+  config.systemd.network.networks."10-vmbr-a4".dhcpServerConfig.DNS == [
+    "1.1.1.1"
+    "8.8.8.8"
+  ];
+assert has ''iifname \{ "vmbr-a3", "vmbr-a4" \} ct state established,related accept'' hostRule;
+assert has ''iifname \{ "vmbr-a3", "vmbr-a4" \} udp sport 68 udp dport 67 accept'' hostRule;
+assert has ''iifname \{ "vmbr-a3", "vmbr-a4" \} drop'' hostRule;
+assert has ''iifname \{ .* \} oifname \{ .* \} drop'' hostRule;
+assert has ''iifname \{ "vmbr-a3", "vmbr-a4" \} meta nfproto ipv6 drop'' hostRule;
+assert has ''iifname \{ "vmbr-a3", "vmbr-a4" \} ip daddr.*10.0.0.0/8.*192.168.0.0/16.*drop''
+  hostRule;
+assert has ''iifname \{ "vmbr-a4" \} drop''
+  unrestrictedHost.networking.nftables.tables.microvm-isolation.content;
 assert !(unrestrictedHost.systemd.network.networks."10-vmbr-a3".dhcpServerConfig ? DNS);
 assert
   twoRestrictedHost.systemd.network.networks."10-vmbr-a1".dhcpServerConfig.DNS == [ "9.9.9.9" ];
-assert has ''iifname \{ "vmbr-a3", "vmbr-a1" \} drop''
+assert has ''iifname \{ "vmbr-a3", "vmbr-a4", "vmbr-a1" \} drop''
   twoRestrictedHost.networking.nftables.tables.microvm-isolation.content;
 true

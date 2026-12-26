@@ -25,5 +25,13 @@
       gateway = "10.100.0.9";
       ipv4 = "10.100.0.10";
     };
+    renovate = {
+      vsock = 1237;
+      tap_if = "vm-a4";
+      bridge = "vmbr-a4";
+      mac_addr = "02:00:00:00:00:04";
+      gateway = "10.100.0.13";
+      ipv4 = "10.100.0.14";
+    };
   };
 }

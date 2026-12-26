@@ -57,6 +57,22 @@ in
         to avoid GitHub API rate limits when resolving upstream dependencies.
       '';
     };
+    tokenFile = mkOption {
+      type = types.nullOr types.path;
+      default = null;
+      description = ''
+        Path to the Forgejo personal access token file. When null, reads `token`
+        from the host's Renovate SOPS secret.
+      '';
+    };
+    githubTokenFile = mkOption {
+      type = types.nullOr types.path;
+      default = null;
+      description = ''
+        Path to an optional GitHub personal access token file passed as `GITHUB_COM_TOKEN`.
+        When set, takes precedence over `githubToken`.
+      '';
+    };
     runtimePackages = mkOption {
       type = types.listOf types.package;
       default = [ ];
@@ -72,26 +88,31 @@ in
   };
 
   config = mkIf cfg.enable {
-    sops.secrets = {
-      renovate-token = mkSecret {
-        file = secretsFile;
-        key = "token";
+    sops.secrets =
+      optionalAttrs (cfg.tokenFile == null) {
+        renovate-token = mkSecret {
+          file = secretsFile;
+          key = "token";
+        };
+      }
+      // optionalAttrs (cfg.githubToken && cfg.githubTokenFile == null) {
+        renovate-github-token = mkSecret {
+          file = secretsFile;
+          key = "github-token";
+        };
       };
-    }
-    // optionalAttrs cfg.githubToken {
-      renovate-github-token = mkSecret {
-        file = secretsFile;
-        key = "github-token";
-      };
-    };
 
     services.renovate = {
       enable = true;
       inherit (cfg) schedule runtimePackages;
       credentials = {
-        RENOVATE_TOKEN = config.sops.secrets.renovate-token.path;
+        RENOVATE_TOKEN =
+          if cfg.tokenFile != null then cfg.tokenFile else config.sops.secrets.renovate-token.path;
       }
-      // optionalAttrs cfg.githubToken {
+      // optionalAttrs (cfg.githubTokenFile != null) {
+        GITHUB_COM_TOKEN = cfg.githubTokenFile;
+      }
+      // optionalAttrs (cfg.githubToken && cfg.githubTokenFile == null) {
         GITHUB_COM_TOKEN = config.sops.secrets.renovate-github-token.path;
       };
       settings = {

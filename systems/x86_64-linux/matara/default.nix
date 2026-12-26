@@ -51,6 +51,9 @@ in
     "chrome-cdp" = {
       flake = inputs.self;
     };
+    "renovate" = {
+      flake = inputs.self;
+    };
     "stash" = {
       # Host build-time reference to where the MicroVM NixOS is defined
       # under nixosConfigurations
@@ -62,9 +65,15 @@ in
 
   microvm.autostart = [
     "chrome-cdp"
+    "renovate"
     "stash"
   ];
 
+  sops.secrets.renovate-token = mkSecret {
+    file = "secrets/matara/renovate/secrets.yaml";
+    key = "token";
+    path = "/run/secrets/renovate/token";
+  };
   sops.secrets.wireless-secrets = mkSecret {
     file = "secrets/matara/wireless/secrets.yaml";
   };
@@ -264,6 +273,7 @@ in
 
   systemd.services = {
     "microvm@chrome-cdp".requires = [ "install-microvm-chrome-cdp.service" ];
+    "microvm@renovate".requires = [ "install-microvm-renovate.service" ];
     stash.unitConfig.RequiresMountsFor = "/media";
     qbittorrent.unitConfig.RequiresMountsFor = "/media";
     copyparty.unitConfig.RequiresMountsFor = "/media";
