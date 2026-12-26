@@ -68,6 +68,7 @@
     ];
     casks = [
       # keep-sorted start
+      "antigravity-cli"
       "betterdisplay"
       "chatterino"
       "flashspace"
