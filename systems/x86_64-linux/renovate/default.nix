@@ -69,5 +69,6 @@ in
   services.${namespace}.renovate = {
     enable = true;
     tokenFile = "/run/secrets/renovate/token";
+    githubTokenFile = "/run/secrets/renovate/github-token";
   };
 }

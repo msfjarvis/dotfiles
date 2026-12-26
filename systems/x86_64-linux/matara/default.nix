@@ -74,6 +74,11 @@ in
     key = "token";
     path = "/run/secrets/renovate/token";
   };
+  sops.secrets.renovate-github-token = mkSecret {
+    file = "secrets/matara/renovate/secrets.yaml";
+    key = "github-token";
+    path = "/run/secrets/renovate/github-token";
+  };
   sops.secrets.wireless-secrets = mkSecret {
     file = "secrets/matara/wireless/secrets.yaml";
   };
