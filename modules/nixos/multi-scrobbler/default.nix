@@ -81,6 +81,7 @@ in
         import blackholeCrawlers
         reverse_proxy 127.0.0.1:${toString cfg.port} {
           flush_interval -1
+          header_up X-Forwarded-For {http.request.header.CF-Connecting-IP}
         }
       '';
     };
