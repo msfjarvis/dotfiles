@@ -8,7 +8,7 @@
         allowUnfree = true;
         allowAliases = false;
         cudaSupport = false;
-        permittedInsecurePackages = [ ];
+        permittedInsecurePackages = [ "pnpm-11.27.0" ];
       };
       homes.modules = with inputs; [
         # niri.homeModules.niri
