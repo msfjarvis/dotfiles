@@ -5,7 +5,7 @@
 }:
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
-  pname = "gallery-dl-unstable";
+  pname = "gallery-dl";
   version = "1.32.23-unstable-2026-12-26";
   pyproject = true;
 

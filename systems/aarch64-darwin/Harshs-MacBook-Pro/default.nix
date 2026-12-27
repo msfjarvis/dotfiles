@@ -25,7 +25,7 @@
     cloudflared
     pkgs.${namespace}.diffuse-bin
     flock
-    pkgs.${namespace}.gallery-dl-unstable
+    pkgs.${namespace}.gallery-dl
     git-absorb
     harper
     hub

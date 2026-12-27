@@ -9,7 +9,7 @@ declare -a ALL_PACKAGES=(
   clipboard-substitutor
   cyberdrop-dl
   forge
-  gallery-dl-unstable
+  gallery-dl
   gdrive
   # Developer has some obsession with _requiring_ latest Go every time he touches the repo
   # glance
@@ -31,7 +31,7 @@ declare -r -A EXTRA_PARAMS=(
   ["calmail-mcp"]="--version=branch"
   ["cyberdrop-dl"]="--version=branch"
   ["forge"]="--version=branch"
-  ["gallery-dl-unstable"]="--version=branch"
+  ["gallery-dl"]="--version=branch"
   ["glance"]="--version=branch=main"
   ["phanpy"]="--url=https://github.com/cheeaun/phanpy --version=branch"
 )

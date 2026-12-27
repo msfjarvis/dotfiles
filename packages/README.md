@@ -10,7 +10,7 @@ NixOS packages for personal use.
 - [clipboard-substitutor] : Rust CLI to listen to clipboard events and perform operations on the copied text
 - [cyberdrop-dl] : Downloader for CyberDrop and other archive sites
 - [diffuse-bin] : Java tool to diff between APKs, AARs and JARs
-- [gallery-dl-unstable] : gallery-dl repackaging that follows the main branch
+- [gallery-dl] : gallery-dl repackaging that follows the main branch
 - [game-shortcuts] : Metapackage to generate desktop entries for Steam games
 - [gdrive] : Golang CLI to interact with Google Drive
 - [glance] : A self-hosted dashboard that puts all your feeds in one place
@@ -34,7 +34,7 @@ NixOS packages for personal use.
 [clipboard-substitutor]: https://msfjarvis.dev/g/clipboard-substitutor
 [cyberdrop-dl]: https://github.com/jbsparrow/cyberdropdownloader
 [diffuse-bin]: https://github.com/JakeWharton/diffuse
-[gallery-dl-unstable]: https://github.com/mikf/gallery-dl
+[gallery-dl]: https://github.com/mikf/gallery-dl
 [game-shortcuts]: https://store.steampowered.com
 [gdrive]: https://msfjarvis.dev/g/gdrive
 [glance]: https://github.com/glanceapp/glance

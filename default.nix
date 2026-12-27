@@ -91,7 +91,7 @@ in
   cyberdrop-dl = callPackage ./packages/cyberdrop-dl { };
   diffuse-bin = callPackage ./packages/diffuse-bin { };
   forge = callPackage ./packages/forge { };
-  gallery-dl-unstable = callPackage ./packages/gallery-dl-unstable { };
+  gallery-dl = callPackage ./packages/gallery-dl { };
   gdrive = callPackage ./packages/gdrive { };
   glance = callPackage ./packages/glance { };
   gphotos-cdp = callPackage ./packages/gphotos-cdp { };
