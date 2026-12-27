@@ -7,8 +7,8 @@ caddy.withPlugins {
     "github.com/porech/caddy-maxmind-geolocation@v0.0.0-20250305164927-9066f91c9696"
     "github.com/rsp2k/caddy-gitea-pages@v0.0.0-20250609073252-9bb99965619a"
     "github.com/tailscale/caddy-tailscale@v0.0.0-20261209051128-6aee672bb174"
-    "pkg.jsn.cam/caddy-defender@v0.0.0-20261220043747-90bebe11fa1e"
+    "pkg.jsn.cam/caddy-defender@v0.0.0-20261227051910-2d26c9aed715"
     # keep-sorted end
   ];
-  hash = "sha256-E039Yx0XuYexqM8h3AEXEe3SpeYGnBM2UyocPvuN6as=";
+  hash = "sha256-D56PaVRZ4VBmD3w4UPrc4L4W7oBD1n1Zc787yAhFCBU=";
 }
