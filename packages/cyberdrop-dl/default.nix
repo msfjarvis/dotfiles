@@ -9,16 +9,25 @@ let
     owner = "Cyberdrop-DL";
     repo = "cyberdrop-dl";
     fetchSubmodules = true;
-    rev = "28366dffba5d8f8b2ab104efd926091c74a1e28b";
-    hash = "sha256-hqMExtrClLP9LMC8sOPSSy5fQWjxQsz7CfLXt4OmV+I=";
+    rev = "fff71bcb646a1c587bdc40ca8eaaa159cde5b85c";
+    hash = "sha256-nKNr8pH1mRzWs6CFafZQuQn4IFHRHerFeHTEavbxx5A=";
   };
 in
 python3.pkgs.buildPythonApplication {
   pname = "cyberdrop-dl";
-  version = "10.18.0-unstable-2026-12-24";
+  version = "10.18.0-unstable-2026-12-28";
   inherit src;
 
   pyproject = true;
+
+  # hatch-vcs only needs Git to populate the commit URL.
+  postPatch = ''
+    substituteInPlace pyproject.toml \
+      --replace-fail '"hatch-vcs>=0.4.0", ' "" \
+      --replace-fail 'dynamic = ["urls"]' "" \
+      --replace-fail '[tool.hatch.metadata.hooks.vcs.urls]' '[project.urls]' \
+      --replace-fail '{commit_hash}' '${src.rev}'
+  '';
 
   pythonRelaxDeps = true;
 
