@@ -592,7 +592,7 @@
         "rev": "415e869d25c5eafa5b38fb10ae40c5ee206bfa42",
         "revCount": 1139255,
         "type": "tarball",
-        "url": "https://nix-channels.msfjarvis.dev/nixpkgs/snapshots/sha256-4HO4vHuajy9gk8dPZJerfdbmhilMu98S4RFpabrCxVw%3D.tar.zst"
+        "url": "https://nix-channels.msfjarvis.dev/nixpkgs/snapshots/sha256-4HO4vHuajy9gk8dPZJerfdbmhilMu98S4RFpabrCxVw%3D.tar.zst?lastModified=315532800&narHash=sha256-4HO4vHuajy9gk8dPZJerfdbmhilMu98S4RFpabrCxVw%3D&rev=415e869d25c5eafa5b38fb10ae40c5ee206bfa42&revCount=1139255"
       },
       "original": {
         "type": "tarball",
