@@ -37,9 +37,13 @@ let
       urls = [ url ];
     };
 
+  lock = fromJSON (readFile ./flake.lock);
+  inputs = lock.nodes.${lock.root}.inputs;
+  lockedInput = name: lock.nodes.${inputs.${name}}.locked;
+
   getFlake =
     name:
-    with (fromJSON (readFile ./flake.lock)).nodes.${name}.locked;
+    with lockedInput name;
     if type == "tarball" then
       {
         outPath = fetchTarball {
@@ -56,7 +60,7 @@ let
         };
       };
   getRawFlake =
-    name: with (fromJSON (readFile ./flake.lock)).nodes.${name}.locked; {
+    name: with lockedInput name; {
       inherit rev;
       outPath = fetchurl {
         inherit url;
