@@ -38,8 +38,8 @@ in
       touch ${restartMarker}
       ${ctl} stop forgejo.service
       ${pkgs.util-linux}/bin/runuser -u ${forge.database.user} -- \
-        ${pg}/bin/pg_dump -Fc -d ${forge.database.name} > ${dump}
-      ${pg}/bin/pg_restore --list ${dump} > /dev/null
+        ${lib.getExe' pg "pg_dump"} -Fc -d ${forge.database.name} > ${dump}
+      ${lib.getExe' pg "pg_restore"} --list ${dump} > /dev/null
     '';
     # NixOS runs this in ExecStopPost, including after a failed ExecStartPre.
     backupCleanupCommand = ''
