@@ -15,6 +15,7 @@ let
 in
 {
   imports = [
+    ./forgejo-backup.nix
     ./hardware-configuration.nix
   ];
 
