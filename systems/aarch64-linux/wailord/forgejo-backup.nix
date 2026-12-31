@@ -9,7 +9,8 @@ let
   forge = config.services.forgejo;
   pg = config.services.postgresql.package;
   ctl = "${config.systemd.package}/bin/systemctl";
-  dump = "/var/lib/forgejo-backup/db.dump";
+  backupDir = "/var/lib/forgejo-backup";
+  dump = "${backupDir}/db.dump";
   restartMarker = "/run/restic-backups-forgejo/restart-forgejo";
 in
 {
@@ -50,9 +51,9 @@ in
     '';
   };
 
+  systemd.tmpfiles.rules = [ "d ${backupDir} 0700 root root - -" ];
+
   systemd.services.restic-backups-forgejo.serviceConfig = {
-    StateDirectory = "forgejo-backup";
-    StateDirectoryMode = "0700";
     UMask = "0077";
     # Bound downtime if the remote repository hangs.
     TimeoutStartSec = "2h";
