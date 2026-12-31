@@ -8,7 +8,7 @@
 let
   forge = config.services.forgejo;
   pg = config.services.postgresql.package;
-  ctl = "${config.systemd.package}/bin/systemctl";
+  ctl = lib.getExe' config.systemd.package "systemctl";
   backupDir = "/var/lib/forgejo-backup";
   dump = "${backupDir}/db.dump";
   restartMarker = "/run/restic-backups-forgejo/restart-forgejo";
