@@ -7,14 +7,14 @@
 
 buildGoModule (finalAttrs: {
   pname = "forge";
-  version = "0.12.0-unstable-2026-12-26";
+  version = "0.12.0-unstable-2026-12-30";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "git-pkgs";
     repo = "forge";
-    rev = "5fb8dcd90eb61799b1e1fb4c13586a909d35f77f";
-    hash = "sha256-0p5aPq7NwCjsol41XVRH1LN3EKLbT52vw50qB7BBu4c=";
+    rev = "ec8b4d420482a50c862ef31d0e5e42310a04390e";
+    hash = "sha256-/ZV0Ul6UVHghf5ufbPpVg4RwA+4oHHeIWBAKei8NTNg=";
   };
 
   vendorHash = "sha256-gHMNbyPOApb71oC8WAeLMfVLr0Ubo+bTcpYnFcZerXo=";
