@@ -15,6 +15,7 @@ let
 in
 {
   services.restic.backups.forgejo = {
+    initialize = true;
     repository = "rest:https://restic-melody.${lib.${namespace}.tailnetDomain}/forgejo";
     passwordFile = config.sops.secrets.restic_repo_password.path;
     timerConfig = null;
