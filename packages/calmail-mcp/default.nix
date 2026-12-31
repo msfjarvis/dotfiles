@@ -10,8 +10,8 @@ buildGoModule (finalAttrs: {
     domain = "git.msfjarvis.dev";
     owner = "msfjarvis";
     repo = "acceptable-vibes";
-    rev = "5570369f8ebf568ab07f6774947ed6b7edba6197";
-    hash = "sha256-u5pqvFQ9WBYMHwEKhGzLGvhJ520/0t85fyMUUpoYaN0=";
+    rev = "f62e40898b98f3d5607c9d74e6083fcc059f2618";
+    hash = "sha256-7YxrBDVY2eGflrY69D7hkk6dT+/wFUWQy7k7ArW0UNc=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/calmail-mcp";
