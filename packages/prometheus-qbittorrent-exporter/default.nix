@@ -4,7 +4,7 @@
   fetchFromGitHub,
 }:
 
-python3.pkgs.buildPythonApplication {
+python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "prometheus-qbittorrent-exporter";
   version = "1.8.0";
   pyproject = true;
@@ -12,11 +12,14 @@ python3.pkgs.buildPythonApplication {
   src = fetchFromGitHub {
     owner = "esanchezm";
     repo = "prometheus-qbittorrent-exporter";
-    rev = "2b64a91f8d3c3a3b9b80c0e620460b333aa2f84c";
-    hash = "sha256-tPt/iS3TroHga6zGdWI4VL9HrZ2s0BSGvV+Wam4cwZo=";
+    tag = finalAttrs.version;
+    hash = "sha256-P+2ctijmP+kMvSW/8/MKrj6z1RdmfKjPTAamFZn6i6k=";
   };
 
-  nativeBuildInputs = [ python3.pkgs.pdm-backend ];
+  build-system = [ python3.pkgs.pdm-backend ];
+
+  # Upstream's 1.8.0 tag still declares 1.7.0 in pyproject.toml.
+  nativeBuildInputs = [ python3.pkgs.pyprojectVersionPatchHook ];
 
   propagatedBuildInputs = with python3.pkgs; [
     prometheus-client
@@ -33,4 +36,4 @@ python3.pkgs.buildPythonApplication {
     maintainers = [ ];
     mainProgram = "qbittorrent-exporter";
   };
-}
+})
